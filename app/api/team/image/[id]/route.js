@@ -2,7 +2,7 @@ import connectToDatabase from '@/lib/mongodb';
 import { Team } from '@/lib/models';
 import { NextResponse } from 'next/server';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 31536000;
 
 export async function GET(request, { params }) {
     try {
@@ -30,7 +30,9 @@ export async function GET(request, { params }) {
                     status: 200,
                     headers: {
                         'Content-Type': contentType,
-                        'Cache-Control': 'public, max-age=31536000, immutable',
+                        'Cache-Control': 'public, max-age=31536000, s-maxage=31536000, immutable',
+                        'CDN-Cache-Control': 'public, s-maxage=31536000, immutable',
+                        'Vercel-CDN-Cache-Control': 'public, s-maxage=31536000, immutable',
                     },
                 });
             }

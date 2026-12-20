@@ -3,7 +3,7 @@ import connectToDatabase from '@/lib/mongodb';
 import { GalleryItem, GallerySettings } from '@/lib/models';
 import { galleryMoments } from '@/data/galleryMoments';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 
 const DEFAULT_SETTINGS = {
     speedMultiplier: 2,
@@ -47,22 +47,33 @@ export async function GET(request) {
         await connectToDatabase();
 
         // 1. Fetch public (non-hidden) photos sorted by order asc, then date desc
-        const docs = await GalleryItem.find({
-            isHidden: { $ne: true },
-            isPublished: { $ne: false }
-        })
+        // Exclude heavy Base64 image and thumbnail fields so MongoDB returns in milliseconds
+        const docs = await GalleryItem.find(
+            {
+                isHidden: { $ne: true },
+                isPublished: { $ne: false }
+            },
+            {
+                _id: 1,
+                date: 1,
+                createdAt: 1,
+                order: 1,
+                imageUrl: 1,
+                url: 1,
+                src: 1,
+            }
+        )
             .sort({ order: 1, date: -1, createdAt: -1 })
             .lean();
 
         let photos = docs.map((doc, idx) => {
-            const fullSrc = doc.image || doc.imageUrl || doc.url || doc.src || '';
-            const thumbSrc = doc.thumbnail || fullSrc;
+            const externalSrc = doc.imageUrl || doc.url || doc.src || '';
             const momentDate = doc.date || (doc.createdAt ? new Date(doc.createdAt).toISOString().split('T')[0] : '2026-03-14');
 
             const id = doc._id?.toString() || `photo-${idx}`;
-            const isBase64 = typeof fullSrc === 'string' && fullSrc.startsWith('data:');
-            const mediaSrc = isBase64 ? `/api/media/gallery/${id}` : (fullSrc || '/gallery-placeholders/moment-1.svg');
-            const mediaThumb = isBase64 ? `/api/media/gallery/${id}?thumb=1` : (thumbSrc || mediaSrc);
+            const isExternal = typeof externalSrc === 'string' && (externalSrc.startsWith('http://') || externalSrc.startsWith('https://') || externalSrc.startsWith('/'));
+            const mediaSrc = isExternal ? externalSrc : `/api/media/gallery/${id}`;
+            const mediaThumb = isExternal ? externalSrc : `/api/media/gallery/${id}?thumb=1`;
             return {
                 id,
                 src: mediaSrc,
@@ -100,7 +111,9 @@ export async function GET(request) {
                 headers: {
                     // Cache at CDN edge for 5 min; serve stale up to 1 hr while revalidating.
                     // Admin changes call revalidatePath to bust this instantly.
-                    'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
+                    'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600',
+                    'CDN-Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600',
+                    'Vercel-CDN-Cache-Control': 'public, s-maxage=300, stale-while-revalidate=3600',
                 },
             }
         );

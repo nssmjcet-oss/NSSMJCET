@@ -1,9 +1,8 @@
-export const dynamic = 'force-dynamic';
 import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/mongodb';
 import { Portal } from '@/lib/models';
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export async function GET() {
     try {

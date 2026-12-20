@@ -1,10 +1,9 @@
 import { toMediaUrl } from '@/lib/media-url';
-export const dynamic = 'force-dynamic';
 import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/mongodb';
 import { GoverningBody } from '@/lib/models';
 
-export const revalidate = 60;
+export const revalidate = 3600;
 
 export async function GET() {
     try {

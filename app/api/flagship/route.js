@@ -3,7 +3,7 @@ import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/mongodb';
 import mongoose from 'mongoose';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 1800;
 
 const flagshipSchema = new mongoose.Schema({ _id: { type: String, default: () => new mongoose.Types.ObjectId().toString() } }, { strict: false, timestamps: true });
 const Flagship = mongoose.models.Flagship || mongoose.model('Flagship', flagshipSchema, 'flagships');

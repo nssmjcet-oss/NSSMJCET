@@ -1,5 +1,5 @@
 import { toMediaUrl } from '@/lib/media-url';
-export const dynamic = 'force-dynamic';
+export const revalidate = 3600;
 import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/mongodb';
 import { ProgramOfficer } from '@/lib/models';

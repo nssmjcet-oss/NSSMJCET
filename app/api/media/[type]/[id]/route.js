@@ -13,7 +13,7 @@ import {
     Content
 } from '@/lib/models';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 31536000;
 
 function serveDataUrl(dataUrl, request) {
     if (!dataUrl || typeof dataUrl !== 'string') {
@@ -30,7 +30,9 @@ function serveDataUrl(dataUrl, request) {
                 status: 200,
                 headers: {
                     'Content-Type': contentType,
-                    'Cache-Control': 'public, max-age=31536000, immutable',
+                    'Cache-Control': 'public, max-age=31536000, s-maxage=31536000, immutable',
+                    'CDN-Cache-Control': 'public, s-maxage=31536000, immutable',
+                    'Vercel-CDN-Cache-Control': 'public, s-maxage=31536000, immutable',
                 },
             });
         }

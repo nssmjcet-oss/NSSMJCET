@@ -74,17 +74,17 @@ export default function EventModal({ event, onClose }) {
                         <div className={styles.imageSection}>
                             <div className={styles.mainImageWrapper}>
                                 <div style={{ position: 'relative', width: '100%', height: '100%', overflow: 'hidden', background: '#0a0f1d' }}>
-                                    <Image
-                                        src={images[currentImageIndex]}
-                                        alt={`${title} image ${currentImageIndex + 1}`}
-                                        fill
-                                        style={{ objectFit: 'contain' }}
-                                        className={styles.mainImage}
-                                        sizes="(max-width: 900px) 100vw, 820px"
-                                        priority
-                                        unoptimized={typeof images[currentImageIndex] === 'string' && (images[currentImageIndex].startsWith('data:') || images[currentImageIndex].startsWith('/api/'))}
-                                        onError={showEventFallback}
-                                    />
+                                        <Image
+                                            src={images[currentImageIndex]}
+                                            alt={`${title} image ${currentImageIndex + 1}`}
+                                            fill
+                                            style={{ objectFit: 'contain' }}
+                                            className={styles.mainImage}
+                                            sizes="(max-width: 900px) 100vw, 820px"
+                                            priority
+                                            unoptimized
+                                            onError={showEventFallback}
+                                        />
                                 </div>
                                 {images.length > 1 && (
                                     <>

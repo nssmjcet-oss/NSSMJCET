@@ -157,7 +157,7 @@ export default function EventsOpening({ title, all, subtitle, language, events =
                             tabIndex={current === index + 1 ? 0 : -1}
                             data-active={current === index + 1}
                             onClick={() => current === index + 1 ? onSelect(event) : go(index + 1)}>
-                            <Image src={event.images[0]} alt="" fill unoptimized priority={index === 0} loading="eager"
+                            <Image src={event.images[0]} alt="" fill unoptimized priority={index === 0} loading={index <= 1 ? 'eager' : 'lazy'}
                                 onLoad={e => { e.currentTarget.dataset.ready = 'true'; }}
                                 onError={showEventFallback} />
                         </button>

@@ -1,54 +1,80 @@
 /**
- * CLIENT-SIDE CACHE & REQUEST DEDUPLICATION UTILITY
- * 
+ * CLIENT-SIDE CACHE, REQUEST DEDUPLICATION & STALE-ON-ERROR FALLBACK
+ *
  * Solves:
- * 1. Duplicate in-flight requests (e.g. page and sub-components requesting /api/events simultaneously)
- * 2. Instant tab-switching & back/forward navigation without hitting the network
- * 3. Reduces Vercel Origin data transfer by caching responses in memory & sessionStorage
+ * 1. Duplicate in-flight requests (e.g. Home + EventSlider both requesting /api/events)
+ * 2. Instant tab-switching & back/forward navigation without hitting Vercel/MongoDB
+ * 3. Bounded memory cache so long-lived tabs never leak memory
+ * 4. Graceful stale fallback when network/API encounters temporary 429/5xx/offline errors
  */
 
 const memoryCache = new Map();
 const inFlightRequests = new Map();
 
 const DEFAULT_TTL_MS = 10 * 60 * 1000; // 10 minutes default for public content
+const MAX_MEMORY_ENTRIES = 80;
+const MAX_SESSION_BYTES = 450000;
+
+function setMemoryEntry(key, entry) {
+    if (memoryCache.has(key)) memoryCache.delete(key);
+    memoryCache.set(key, entry);
+    while (memoryCache.size > MAX_MEMORY_ENTRIES) {
+        const oldestKey = memoryCache.keys().next().value;
+        memoryCache.delete(oldestKey);
+    }
+}
+
+function readSessionEntry(key) {
+    if (typeof window === 'undefined' || !window.sessionStorage) return null;
+    try {
+        const raw = sessionStorage.getItem(key);
+        if (!raw) return null;
+        return JSON.parse(raw);
+    } catch {
+        return null;
+    }
+}
 
 /**
- * Centralized fetch with memory + sessionStorage caching and request deduplication.
- * 
+ * Centralized fetch with memory + sessionStorage caching, request deduplication,
+ * and stale fallback on transient errors.
+ *
  * @param {string} url - Target API URL
  * @param {Object} options - Fetch options & cache options
  * @param {number} [options.ttlMs=600000] - Cache validity time in ms (default 10 mins)
  * @param {boolean} [options.bypassCache=false] - Force network fetch
+ * @param {boolean} [options.staleOnError=true] - Return stale cached data on network/5xx errors
  * @returns {Promise<any>}
  */
 export async function fetchWithCache(url, options = {}) {
-    const { ttlMs = DEFAULT_TTL_MS, bypassCache = false, ...fetchOptions } = options;
+    const {
+        ttlMs = DEFAULT_TTL_MS,
+        bypassCache = false,
+        staleOnError = true,
+        ...fetchOptions
+    } = options;
     const cacheKey = `nss_cache_${url}`;
     const now = Date.now();
+    let staleEntry = null;
 
-    // 1. Check in-memory cache if not bypassing
+    // 1. Check in-memory cache
     if (!bypassCache && memoryCache.has(cacheKey)) {
         const item = memoryCache.get(cacheKey);
         if (now < item.expiresAt) {
             return item.data;
         }
-        memoryCache.delete(cacheKey);
+        staleEntry = item;
     }
 
-    // 2. Check sessionStorage if available (browser-side only)
-    if (!bypassCache && typeof window !== 'undefined' && window.sessionStorage) {
-        try {
-            const stored = sessionStorage.getItem(cacheKey);
-            if (stored) {
-                const parsed = JSON.parse(stored);
-                if (now < parsed.expiresAt) {
-                    memoryCache.set(cacheKey, parsed); // populate memory
-                    return parsed.data;
-                }
-                sessionStorage.removeItem(cacheKey);
+    // 2. Check sessionStorage (browser-side only)
+    if (!bypassCache && !staleEntry) {
+        const parsed = readSessionEntry(cacheKey);
+        if (parsed) {
+            if (now < parsed.expiresAt) {
+                setMemoryEntry(cacheKey, parsed);
+                return parsed.data;
             }
-        } catch (e) {
-            // sessionStorage errors (e.g. quota/disabled), silently proceed to network
+            staleEntry = parsed;
         }
     }
 
@@ -63,9 +89,9 @@ export async function fetchWithCache(url, options = {}) {
             const res = await fetch(url, {
                 ...fetchOptions,
                 headers: {
-                    'Accept': 'application/json',
-                    ...(fetchOptions.headers || {})
-                }
+                    Accept: 'application/json',
+                    ...(fetchOptions.headers || {}),
+                },
             });
 
             if (!res.ok) {
@@ -73,24 +99,27 @@ export async function fetchWithCache(url, options = {}) {
             }
 
             const data = await res.json();
-            const cacheEntry = { data, expiresAt: now + ttlMs };
+            const cacheEntry = { data, expiresAt: Date.now() + ttlMs };
 
-            // Store in memory
-            memoryCache.set(cacheKey, cacheEntry);
+            setMemoryEntry(cacheKey, cacheEntry);
 
-            // Store in sessionStorage (if under ~500KB to avoid quota issues)
             if (typeof window !== 'undefined' && window.sessionStorage) {
                 try {
                     const serialized = JSON.stringify(cacheEntry);
-                    if (serialized.length < 500000) {
+                    if (serialized.length < MAX_SESSION_BYTES) {
                         sessionStorage.setItem(cacheKey, serialized);
                     }
-                } catch (e) {
+                } catch {
                     // Ignore quota exceeded
                 }
             }
 
             return data;
+        } catch (err) {
+            if (staleOnError && staleEntry?.data !== undefined) {
+                return staleEntry.data;
+            }
+            throw err;
         } finally {
             inFlightRequests.delete(cacheKey);
         }
@@ -109,7 +138,7 @@ export function invalidateCache(url) {
         const cacheKey = `nss_cache_${url}`;
         memoryCache.delete(cacheKey);
         if (typeof window !== 'undefined' && window.sessionStorage) {
-            try { sessionStorage.removeItem(cacheKey); } catch (e) {}
+            try { sessionStorage.removeItem(cacheKey); } catch {}
         }
     } else {
         memoryCache.clear();
@@ -118,7 +147,7 @@ export function invalidateCache(url) {
                 Object.keys(sessionStorage)
                     .filter(k => k.startsWith('nss_cache_'))
                     .forEach(k => sessionStorage.removeItem(k));
-            } catch (e) {}
+            } catch {}
         }
     }
 }

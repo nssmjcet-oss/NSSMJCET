@@ -69,7 +69,9 @@ export default function TeamMemberCard({ member, language = 'en', variant = 'lig
                         <Image src={member.image} alt={name} fill
                             sizes={office ? '(max-width: 500px) 72vw, 358px' : '(max-width: 520px) 45vw, 236px'}
                             className={styles.photo} priority={priority}
-                            unoptimized={/^(data:|\/api\/)/.test(member.image)}
+                            loading={priority ? undefined : 'lazy'}
+                            decoding="async"
+                            unoptimized
                             onError={() => setImgFailed(true)} />
                     ) : (
                         <span className={styles.placeholder}>{getMemberInitials(name)}</span>

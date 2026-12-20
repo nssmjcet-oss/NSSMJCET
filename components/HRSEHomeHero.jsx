@@ -17,7 +17,7 @@ const SLOTS = [
     [-.02, -1.71, .92, -.76], [-.84, 1.18, .96, 1.59],
     [-.29, -2.27, 1.39, .79], [2.06, .13, 1.3, .92],
 ];
-const INTRO_PHOTOS = [0, 3, 7, 17].map(i => LOCAL_EVENT_PHOTOS[i]);
+const INTRO_PHOTOS = [0, 3, 7, 13].map(i => LOCAL_EVENT_PHOTOS[i % LOCAL_EVENT_PHOTOS.length]);
 let introSeen = false;
 function extractEventImages(events = []) {
     const out = [];
@@ -228,9 +228,10 @@ export default function HRSEHomeHero({ allEvents = [], heroData, stats = {}, lan
                                 aria-label="See NSS MJCET initiatives">
                                 <div className={styles.floatCard}>
                                     <img src={photoPool[(idx * 2) % photoPool.length]}
+                                        decoding="async"
                                         onError={event => {
                                             const image = event.currentTarget;
-                                            const fallback = LOCAL_EVENT_PHOTOS[idx * 2];
+                                            const fallback = LOCAL_EVENT_PHOTOS[(idx * 2) % LOCAL_EVENT_PHOTOS.length];
                                             if (image.getAttribute('src') !== fallback) image.src = fallback;
                                         }}
                                         alt="" draggable={false} className={styles.floatImg} />

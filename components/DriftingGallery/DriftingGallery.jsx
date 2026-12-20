@@ -5,6 +5,7 @@ import { createPortal } from 'react-dom';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { fetchWithCache } from '@/utils/client-cache';
 import { useDriftLoop } from './useDriftLoop';
 import GalleryMenu from '@/components/GalleryMenu/GalleryMenu';
 import styles from './DriftingGallery.module.css';
@@ -309,23 +310,20 @@ export default function DriftingGallery({ initialMoments = [], initialSettings =
     // After photos load, rebuild the layout so ALL devices (phones included)
     // show the full, up-to-date set — including older photos — not just placeholders.
     useEffect(() => {
+        let active = true;
         setPortalMounted(true);
 
-        fetch('/api/gallery')
-            .then((r) => r.json())
+        fetchWithCache('/api/gallery', { ttlMs: 5 * 60 * 1000 })
             .then((data) => {
+                if (!active || !data) return;
                 if (data.photos?.some(photo => !photo.src?.startsWith('/gallery-placeholders/'))) {
                     setMoments(data.photos);
-                    // Rebuild card layout with the real photo pool so photo assignment
-                    // reflects the actual DB photos (fixes 'only new photos on mobile').
                     const container = containerRef.current;
                     const rect = container
                         ? container.getBoundingClientRect()
                         : { width: window.innerWidth, height: window.innerHeight };
                     const w = rect.width || window.innerWidth || 1200;
                     const h = rect.height || window.innerHeight || 800;
-                    // Pass the photo count directly to avoid stale closure — buildLayout
-                    // is captured before React commits the new moments state.
                     buildLayout(w, h, data.photos.length);
                 }
                 if (data.settings) {
@@ -336,6 +334,7 @@ export default function DriftingGallery({ initialMoments = [], initialSettings =
                 }
             })
             .catch(() => {});
+        return () => { active = false; };
     // buildLayout excluded from deps to avoid re-fetch loops; called manually after data arrives.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
@@ -968,7 +967,8 @@ export default function DriftingGallery({ initialMoments = [], initialSettings =
                                         sizes={`${card.size}px`}
                                         className={styles.cardImg}
                                         loading="lazy"
-                                        unoptimized={typeof thumbUrl === 'string' && thumbUrl.startsWith('/api/')}
+                                        decoding="async"
+                                        unoptimized
                                     />
                                 </div>
                             </div>

@@ -147,7 +147,7 @@ function DeveloperCard({ dev, index }) {
 
                 <div className={styles.imageWrapper}>
                     {dev.image ? (
-                        <img src={dev.image} alt={dev.name} className={styles.devPhoto} />
+                        <img src={dev.image} alt={dev.name} className={styles.devPhoto} loading="lazy" decoding="async" />
                     ) : (
                         <div className={styles.photoPlaceholder}>
                             {dev.name?.split(' ').map(n => n[0]).join('') || '?'}

@@ -156,9 +156,8 @@ export default function Home() {
             })
             .catch(console.error);
 
-        // Fetch dynamic Hero content — always fresh, bypass sessionStorage cache
-        fetch('/api/content?pageId=hero', { cache: 'no-store' })
-            .then(r => r.ok ? r.json() : null)
+        // Fetch dynamic Hero content via client/CDN cache (5 min TTL)
+        fetchWithCache('/api/content?pageId=hero', { ttlMs: 5 * 60 * 1000 })
             .then(data => {
                 if (data?.content) setHeroData(data.content);
             })
@@ -173,7 +172,7 @@ export default function Home() {
             })
             .catch(console.error);
 
-        // Fetch events
+        // Fetch events (deduplicated with EventSlider via fetchWithCache)
         fetchWithCache('/api/events')
             .then(data => {
                 const list = data?.events || (Array.isArray(data) ? data : []);
@@ -183,9 +182,8 @@ export default function Home() {
             })
             .catch(console.error);
 
-        // Fetch live spotlight event — always fresh, bypass sessionStorage cache
-        fetch('/api/content?pageId=live_event', { cache: 'no-store' })
-            .then(r => r.ok ? r.json() : null)
+        // Fetch live spotlight event via client/CDN cache (5 min TTL)
+        fetchWithCache('/api/content?pageId=live_event', { ttlMs: 5 * 60 * 1000 })
             .then(data => {
                 if (data?.content) setLiveEvent(data.content);
             })

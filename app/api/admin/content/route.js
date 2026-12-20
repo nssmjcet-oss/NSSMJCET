@@ -75,6 +75,7 @@ export async function PUT(request) {
                 { upsert: true, new: true }
             );
             revalidatePath('/');
+            revalidatePath('/api/stats');
             return NextResponse.json({ message: 'Settings updated' }, { status: 200 });
         }
 
@@ -135,6 +136,9 @@ export async function PUT(request) {
         revalidatePath('/about');
         revalidatePath('/unit');
         revalidatePath('/volunteer');
+        revalidatePath('/api/content');
+        revalidatePath('/api/hero');
+        revalidatePath('/api/stats');
  
         return NextResponse.json({ 
             message: 'Content updated', 

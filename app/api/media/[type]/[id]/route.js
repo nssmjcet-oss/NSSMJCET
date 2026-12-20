@@ -13,16 +13,48 @@ import {
     Content
 } from '@/lib/models';
 
-export const revalidate = 31536000;
+export const revalidate = 2592000;
 
-function serveDataUrl(dataUrl, request) {
+const ALLOWED_TYPES = new Set([
+    'events',
+    'gallery',
+    'announcements',
+    'flagship',
+    'governing-body',
+    'developers',
+    'chairman',
+    'program-officer',
+    'team',
+    'content',
+]);
+
+function buildMediaCacheHeaders(isVersioned) {
+    // Only mark URLs immutable when versioned with ?v=<updatedAt>.
+    if (isVersioned) {
+        return {
+            'Cache-Control': 'public, max-age=31536000, s-maxage=31536000, immutable',
+            'CDN-Cache-Control': 'public, s-maxage=31536000, immutable',
+            'Vercel-CDN-Cache-Control': 'public, s-maxage=31536000, immutable',
+        };
+    }
+    return {
+        'Cache-Control': 'public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400',
+        'CDN-Cache-Control': 'public, s-maxage=2592000, stale-while-revalidate=86400',
+        'Vercel-CDN-Cache-Control': 'public, s-maxage=2592000, stale-while-revalidate=86400',
+    };
+}
+
+function serveDataUrl(dataUrl, request, isVersioned) {
     if (!dataUrl || typeof dataUrl !== 'string') {
-        return new Response('Image not found', { status: 404 });
+        return new Response('Image not found', {
+            status: 404,
+            headers: { 'Cache-Control': 'public, s-maxage=300' },
+        });
     }
 
     // 1. Data URL (Base64)
     if (dataUrl.startsWith('data:')) {
-        const matches = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
+        const matches = dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
         if (matches && matches.length === 3) {
             const contentType = matches[1];
             const buffer = Buffer.from(matches[2], 'base64');
@@ -30,9 +62,8 @@ function serveDataUrl(dataUrl, request) {
                 status: 200,
                 headers: {
                     'Content-Type': contentType,
-                    'Cache-Control': 'public, max-age=31536000, s-maxage=31536000, immutable',
-                    'CDN-Cache-Control': 'public, s-maxage=31536000, immutable',
-                    'Vercel-CDN-Cache-Control': 'public, s-maxage=31536000, immutable',
+                    'X-Content-Type-Options': 'nosniff',
+                    ...buildMediaCacheHeaders(isVersioned),
                 },
             });
         }
@@ -43,7 +74,7 @@ function serveDataUrl(dataUrl, request) {
         return NextResponse.redirect(dataUrl, 307);
     }
 
-    // 3. Local relative path (e.g. /placeholder.jpg)
+    // 3. Local relative path
     if (dataUrl.startsWith('/')) {
         return NextResponse.redirect(new URL(dataUrl, request.url), 307);
     }
@@ -54,28 +85,31 @@ function serveDataUrl(dataUrl, request) {
 export async function GET(request, { params }) {
     try {
         const { type, id } = await params;
-        if (!type || !id) {
-            return new Response('Missing parameters', { status: 400 });
+        if (!type || !id || !ALLOWED_TYPES.has(type) || id.length > 64) {
+            return new Response('Invalid parameters', { status: 400 });
         }
 
         const { searchParams } = new URL(request.url);
+        const isVersioned = /^\d{6,15}$/.test(searchParams.get('v') || '');
         await connectToDatabase();
 
         let dataUrl = null;
 
         switch (type) {
             case 'events': {
-                const doc = await Event.findById(id, { images: 1 }).lean();
+                const rawIdx = parseInt(searchParams.get('index') || '0', 10);
+                const idx = Number.isFinite(rawIdx) && rawIdx >= 0 && rawIdx < 50 ? rawIdx : 0;
+                const doc = await Event.findById(id, { images: { $slice: [idx, 1] } }).lean();
                 if (doc && Array.isArray(doc.images)) {
-                    const idx = parseInt(searchParams.get('index') || '0', 10);
-                    dataUrl = doc.images[idx] || doc.images[0];
+                    dataUrl = doc.images[0] || null;
                 }
                 break;
             }
             case 'gallery': {
-                const doc = await GalleryItem.findById(id, { image: 1, thumbnail: 1 }).lean();
+                const isThumb = searchParams.get('thumb') === '1' || searchParams.get('thumb') === 'true';
+                const projection = isThumb ? { thumbnail: 1, image: 1 } : { image: 1 };
+                const doc = await GalleryItem.findById(id, projection).lean();
                 if (doc) {
-                    const isThumb = searchParams.get('thumb') === '1' || searchParams.get('thumb') === 'true';
                     dataUrl = isThumb ? (doc.thumbnail || doc.image) : doc.image;
                 }
                 break;
@@ -86,8 +120,8 @@ export async function GET(request, { params }) {
                 break;
             }
             case 'flagship': {
-                const doc = await Flagship.findById(id, { image: 1 }).lean();
-                if (doc) dataUrl = doc.image;
+                const doc = await Flagship.findById(id, { image: 1, heroImage: 1 }).lean();
+                if (doc) dataUrl = doc.heroImage || doc.image;
                 break;
             }
             case 'governing-body': {
@@ -124,7 +158,7 @@ export async function GET(request, { params }) {
                 return new Response('Unknown resource type', { status: 400 });
         }
 
-        return serveDataUrl(dataUrl, request);
+        return serveDataUrl(dataUrl, request, isVersioned);
     } catch (err) {
         console.error('Media route error:', err);
         return new Response('Internal error', { status: 500 });

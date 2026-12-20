@@ -23,7 +23,7 @@
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
+          "value": "public, max-age=2592000, stale-while-revalidate=86400"
         }
       ]
     },
@@ -37,43 +37,16 @@
       ]
     },
     {
-      "source": "/_next/image(.*)",
+      "source": "/api/(events|stats|flagship)",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, max-age=86400, stale-while-revalidate=604800"
+          "value": "public, s-maxage=1800, stale-while-revalidate=86400"
         }
       ]
     },
     {
-      "source": "/api/media/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/api/team/image/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=31536000, immutable"
-        }
-      ]
-    },
-    {
-      "source": "/api/(events|stats|flagship|content|program-officer|chairman|team/archive)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, s-maxage=3600, stale-while-revalidate=86400"
-        }
-      ]
-    },
-    {
-      "source": "/api/gallery",
+      "source": "/api/(content|gallery)",
       "headers": [
         {
           "key": "Cache-Control",
@@ -82,11 +55,20 @@
       ]
     },
     {
-      "source": "/api/(announcements|governing-body|developers|portals)",
+      "source": "/api/announcements",
       "headers": [
         {
           "key": "Cache-Control",
-          "value": "public, s-maxage=1800, stale-while-revalidate=86400"
+          "value": "public, s-maxage=600, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/api/(governing-body|developers|portals|hero|program-officer|chairman|team/current|team/archive)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, s-maxage=3600, stale-while-revalidate=86400"
         }
       ]
     }

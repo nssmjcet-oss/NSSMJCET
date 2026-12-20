@@ -1,4 +1,5 @@
 import { toMediaUrl } from '@/lib/media-url';
+import { firstImageCoverExpr } from '@/lib/media-projection';
 import connectToDatabase from '@/lib/mongodb';
 import { Event } from '@/lib/models';
 import EventsClient from './EventsClient';
@@ -22,33 +23,38 @@ export const revalidate = 3600;
 async function getEvents() {
     try {
         await connectToDatabase();
-        const eventsData = await Event.find(
-            { status: 'published' },
+        // Replace Base64 cover data inside MongoDB before it crosses the wire.
+        const eventsData = await Event.aggregate([
+            { $match: { status: 'published' } },
+            { $sort: { date: -1 } },
+            { $limit: 100 },
             {
-                title: 1,
-                date: 1,
-                endDate: 1,
-                location: 1,
-                category: 1,
-                eventType: 1,
-                academicYear: 1,
-                description: 1,
-                status: 1,
-                isFeatured: 1,
-                short_title: 1,
-                shortTitle: 1,
-                subtitle: 1,
-                tagline: 1,
-                images: { $slice: 1 }
-            }
-        )
-            .sort({ date: -1 })
-            .lean();
+                $project: {
+                    _id: 1,
+                    title: 1,
+                    date: 1,
+                    endDate: 1,
+                    location: 1,
+                    category: 1,
+                    eventType: 1,
+                    academicYear: 1,
+                    description: 1,
+                    status: 1,
+                    isFeatured: 1,
+                    short_title: 1,
+                    shortTitle: 1,
+                    subtitle: 1,
+                    tagline: 1,
+                    updatedAt: 1,
+                    images: firstImageCoverExpr('$images'),
+                },
+            },
+        ]);
 
         return eventsData.map(doc => {
             const id = doc._id?.toString() || doc._id;
             const images = Array.isArray(doc.images)
-                ? doc.images.map((img, idx) => toMediaUrl('events', id, img, '?index=' + idx))
+                ? doc.images.map((img, idx) => toMediaUrl('events', id, img, `?index=${idx}`, doc.updatedAt))
                 : [];
             const serialized = {
                 ...doc,

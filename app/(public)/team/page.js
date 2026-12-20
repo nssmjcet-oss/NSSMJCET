@@ -1,5 +1,7 @@
 import connectToDatabase from '@/lib/mongodb';
 import { Team, TeamSession } from '@/lib/models';
+import { toTeamImageUrl } from '@/lib/media-url';
+import { mediaFieldExpr } from '@/lib/media-projection';
 import TeamClient from './TeamClient';
 
 export const metadata = {
@@ -26,39 +28,44 @@ async function getTeamData() {
         const currentSession = await TeamSession.findOne({ status: 'current' }).lean();
         const currentYear = currentSession?.academicYear || '2025-2026';
 
-        // 2. Fetch distinct years (metadata only, no photos)
-        const distinctYears = await Team.distinct('academicYear');
-        const sessionDocs = await TeamSession.find({}, { academicYear: 1, teamYear: 1 }).lean();
+        // 2. Fetch distinct years & current session in parallel (metadata only, no photos)
+        const [distinctYears, sessionDocs] = await Promise.all([
+            Team.distinct('academicYear'),
+            TeamSession.find({}, { academicYear: 1, teamYear: 1 }).lean(),
+        ]);
         const allYears = Array.from(new Set([...distinctYears, '2025-2026', ...sessionDocs.map(s => s.academicYear)])).filter(Boolean);
         allYears.sort((a, b) => a.localeCompare(b));
 
-        // 3. Fetch ONLY current year members with projection
-        const teamData = await Team.find(
-            { academicYear: currentYear },
+        // 3. Fetch ONLY current year members with Base64 stripped inside MongoDB
+        // (and omit personal email addresses from public HTML/RSC payload).
+        const teamData = await Team.aggregate([
+            { $match: { academicYear: currentYear } },
+            { $sort: { order: 1 } },
+            { $limit: 200 },
             {
-                name: 1,
-                role: 1,
-                position: 1,
-                email: 1,
-                linkedin: 1,
-                github: 1,
-                image: 1,
-                order: 1,
-                academicYear: 1,
-                quote: 1,
-            }
-        )
-            .sort({ order: 1 })
-            .lean();
+                $project: {
+                    _id: 1,
+                    name: 1,
+                    role: 1,
+                    position: 1,
+                    linkedin: 1,
+                    github: 1,
+                    order: 1,
+                    academicYear: 1,
+                    quote: 1,
+                    updatedAt: 1,
+                    image: mediaFieldExpr('$image', true),
+                },
+            },
+        ]);
 
         const members = teamData.map(doc => {
-            const hasBase64 = typeof doc.image === 'string' && doc.image.startsWith('data:');
-            const imageSrc = hasBase64 ? `/api/team/image/${doc._id}` : (doc.image || '');
+            const id = doc._id?.toString() || doc._id;
             const serialized = {
                 ...doc,
-                image: imageSrc,
-                id: doc._id?.toString() || doc._id,
-                _id: doc._id?.toString() || doc._id,
+                image: toTeamImageUrl(id, doc.image, doc.updatedAt),
+                id,
+                _id: id,
             };
             return JSON.parse(JSON.stringify(serialized));
         });

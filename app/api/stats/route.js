@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/mongodb';
 import { Event, Volunteer, Team, Stat } from '@/lib/models';
+import { publicCacheHeaders } from '@/lib/media-projection';
 
 export const revalidate = 1800;
 
@@ -56,9 +57,7 @@ export async function GET() {
             beneficiaries: settings.peopleBenefited || settings.serviceHours || 0
         }, {
             status: 200,
-            headers: {
-                'Cache-Control': 'public, s-maxage=1800, stale-while-revalidate=86400',
-            }
+            headers: publicCacheHeaders(1800, 86400),
         });
 
     } catch (error) {

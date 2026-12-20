@@ -2,27 +2,48 @@ import connectToDatabase from '@/lib/mongodb';
 import { Team } from '@/lib/models';
 import { NextResponse } from 'next/server';
 
-export const revalidate = 31536000;
+export const revalidate = 2592000;
+
+function buildCacheHeaders(isVersioned) {
+    if (isVersioned) {
+        return {
+            'Cache-Control': 'public, max-age=31536000, s-maxage=31536000, immutable',
+            'CDN-Cache-Control': 'public, s-maxage=31536000, immutable',
+            'Vercel-CDN-Cache-Control': 'public, s-maxage=31536000, immutable',
+        };
+    }
+    return {
+        'Cache-Control': 'public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400',
+        'CDN-Cache-Control': 'public, s-maxage=2592000, stale-while-revalidate=86400',
+        'Vercel-CDN-Cache-Control': 'public, s-maxage=2592000, stale-while-revalidate=86400',
+    };
+}
 
 export async function GET(request, { params }) {
     try {
         const { id } = await params;
-        if (!id) {
-            return new Response('Missing ID', { status: 400 });
+        if (!id || id.length > 64) {
+            return new Response('Invalid ID', { status: 400 });
         }
+
+        const { searchParams } = new URL(request.url);
+        const isVersioned = /^\d{6,15}$/.test(searchParams.get('v') || '');
 
         await connectToDatabase();
         const member = await Team.findById(id, { image: 1 }).lean();
 
         if (!member || !member.image) {
-            return new Response('Image not found', { status: 404 });
+            return new Response('Image not found', {
+                status: 404,
+                headers: { 'Cache-Control': 'public, s-maxage=300' },
+            });
         }
 
         const dataUrl = member.image;
 
-        // Case 1: Base64 data URL (e.g., data:image/jpeg;base64,...)
+        // Case 1: Base64 data URL (image/* only)
         if (typeof dataUrl === 'string' && dataUrl.startsWith('data:')) {
-            const matches = dataUrl.match(/^data:([^;]+);base64,(.+)$/);
+            const matches = dataUrl.match(/^data:(image\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
             if (matches && matches.length === 3) {
                 const contentType = matches[1];
                 const buffer = Buffer.from(matches[2], 'base64');
@@ -30,9 +51,8 @@ export async function GET(request, { params }) {
                     status: 200,
                     headers: {
                         'Content-Type': contentType,
-                        'Cache-Control': 'public, max-age=31536000, s-maxage=31536000, immutable',
-                        'CDN-Cache-Control': 'public, s-maxage=31536000, immutable',
-                        'Vercel-CDN-Cache-Control': 'public, s-maxage=31536000, immutable',
+                        'X-Content-Type-Options': 'nosniff',
+                        ...buildCacheHeaders(isVersioned),
                     },
                 });
             }
@@ -43,7 +63,7 @@ export async function GET(request, { params }) {
             return NextResponse.redirect(dataUrl, 307);
         }
 
-        // Case 3: Relative path (e.g., /placeholder-team.jpg)
+        // Case 3: Relative path
         if (typeof dataUrl === 'string' && dataUrl.startsWith('/')) {
             return NextResponse.redirect(new URL(dataUrl, request.url), 307);
         }

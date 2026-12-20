@@ -1,12 +1,9 @@
 export const dynamic = 'force-dynamic';
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import connectToDatabase from '@/lib/mongodb';
 import { getAuthUser, requireAdmin } from '@/lib/server-auth';
-import mongoose from 'mongoose';
-
-// Flexible schema for flagship collection
-const flagshipSchema = new mongoose.Schema({ _id: { type: String, default: () => new mongoose.Types.ObjectId().toString() } }, { strict: false, timestamps: true });
-const Flagship = mongoose.models.Flagship || mongoose.model('Flagship', flagshipSchema, 'flagships');
+import { Flagship } from '@/lib/models';
 
 async function getModel() {
     await connectToDatabase();
@@ -35,6 +32,8 @@ export async function POST(req) {
         const body = await req.json();
         const Model = await getModel();
         const doc = await Model.create({ ...body });
+        revalidatePath('/');
+        revalidatePath('/api/flagship');
         return NextResponse.json({ flagship: { ...doc.toObject(), id: doc._id } }, { status: 201 });
     } catch (err) {
         return NextResponse.json({ error: err.message }, { status: err.status || 500 });
@@ -54,6 +53,8 @@ export async function PUT(req) {
         if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 });
         const Model = await getModel();
         const doc = await Model.findByIdAndUpdate(id, { $set: rest }, { new: true }).lean();
+        revalidatePath('/');
+        revalidatePath('/api/flagship');
         return NextResponse.json({ flagship: { ...doc, id: doc._id } });
     } catch (err) {
         return NextResponse.json({ error: err.message }, { status: err.status || 500 });
@@ -73,6 +74,8 @@ export async function DELETE(req) {
         if (!id) return NextResponse.json({ error: 'ID required' }, { status: 400 });
         const Model = await getModel();
         await Model.findByIdAndDelete(id);
+        revalidatePath('/');
+        revalidatePath('/api/flagship');
         return NextResponse.json({ success: true });
     } catch (err) {
         return NextResponse.json({ error: err.message }, { status: err.status || 500 });

@@ -10,14 +10,9 @@ const nextConfig = {
         } : false,
     },
     images: {
-        formats: ['image/avif', 'image/webp'],
-        minimumCacheTTL: 86400,
-        remotePatterns: [
-            {
-                protocol: 'https',
-                hostname: '**',
-            },
-        ],
+        // Serve pre-compressed local/API assets directly without hitting
+        // Vercel's 5,000/month Image Optimization Transformation quota.
+        unoptimized: true,
     },
     async redirects() {
         return [

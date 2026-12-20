@@ -1,20 +1,39 @@
 import { toMediaUrl } from '@/lib/media-url';
-export const revalidate = 86400;
+import { mediaFieldExpr, publicCacheHeaders } from '@/lib/media-projection';
 import { NextResponse } from 'next/server';
 import connectToDatabase from '@/lib/mongodb';
 import { Developer } from '@/lib/models';
 
+export const revalidate = 86400;
+
 export async function GET() {
     try {
         await connectToDatabase();
-        const devsData = await Developer.find({ is_active: true })
-            .sort({ order_index: 1 })
-            .lean();
+        const devsData = await Developer.aggregate([
+            { $match: { is_active: true } },
+            { $sort: { order_index: 1 } },
+            { $limit: 30 },
+            {
+                $project: {
+                    _id: 1,
+                    name: 1,
+                    role: 1,
+                    is_active: 1,
+                    order_index: 1,
+                    github_url: 1,
+                    github: 1,
+                    linkedin_url: 1,
+                    linkedin: 1,
+                    updatedAt: 1,
+                    image: mediaFieldExpr('$image'),
+                },
+            },
+        ]);
 
         let developers = devsData.map(doc => ({
             ...doc,
-            image: toMediaUrl('developers', doc._id, doc.image),
-            id: doc._id
+            image: toMediaUrl('developers', doc._id, doc.image, '', doc.updatedAt),
+            id: doc._id,
         }));
 
         // Enforce specific ordering: Mirza Zohair Ali Baig (2nd), Farnaaz Munawar (3rd)
@@ -29,9 +48,7 @@ export async function GET() {
 
         return NextResponse.json({ developers }, {
             status: 200,
-            headers: {
-                'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400',
-            }
+            headers: publicCacheHeaders(3600, 86400),
         });
     } catch (error) {
         console.error('Public Developers GET error:', error);

@@ -88,6 +88,8 @@ export async function POST(request) {
 
             revalidatePath('/team');
             revalidatePath('/team/archive');
+            revalidatePath('/api/team/current');
+            revalidatePath('/api/team/archive');
             revalidatePath('/');
 
             return NextResponse.json({ message: 'Session updated', session: updatedSession }, { status: 201 });
@@ -112,6 +114,8 @@ export async function POST(request) {
 
             revalidatePath('/team');
             revalidatePath('/team/archive');
+            revalidatePath('/api/team/current');
+            revalidatePath('/api/team/archive');
             revalidatePath('/');
 
             return NextResponse.json({ message: `Session ${academicYear} is now current.` }, { status: 200 });
@@ -146,6 +150,8 @@ export async function POST(request) {
 
         revalidatePath('/team');
         revalidatePath('/team/archive');
+        revalidatePath('/api/team/current');
+        revalidatePath('/api/team/archive');
         revalidatePath('/api/stats');
         revalidatePath('/');
 
@@ -186,6 +192,8 @@ export async function PUT(request) {
 
         revalidatePath('/team');
         revalidatePath('/team/archive');
+        revalidatePath('/api/team/current');
+        revalidatePath('/api/team/archive');
         revalidatePath('/api/stats');
         revalidatePath('/');
 
@@ -215,6 +223,8 @@ export async function DELETE(request) {
 
         revalidatePath('/team');
         revalidatePath('/team/archive');
+        revalidatePath('/api/team/current');
+        revalidatePath('/api/team/archive');
         revalidatePath('/api/stats');
         revalidatePath('/');
 

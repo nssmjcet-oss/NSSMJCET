@@ -1,4 +1,4 @@
-export const EVENT_FALLBACK = '/uploads/nss-bg.png';
+export const EVENT_FALLBACK = '/uploads/nss-bg.webp';
 
 export function showEventFallback(event) {
     const image = event.currentTarget;
@@ -7,7 +7,8 @@ export function showEventFallback(event) {
     image.src = EVENT_FALLBACK;
 }
 
-// Photographs shipped with this checkout, also available before the public API resolves.
+// Unique photographs shipped with this checkout (4 duplicate copies kept on disk
+// in public/uploads/events/ are omitted here so browsers never download them twice).
 export const LOCAL_EVENT_PHOTOS = [
     '/uploads/events/1772212213205-20251110130725.jpg',
     '/uploads/events/1772212213217-20251110152340.jpg',
@@ -19,10 +20,6 @@ export const LOCAL_EVENT_PHOTOS = [
     '/uploads/events/1772219830828-Untitleddesign4.jpg',
     '/uploads/events/1772219830840-Untitleddesign.jpg',
     '/uploads/events/1772219830843-Untitleddesign1.jpg',
-    '/uploads/events/1772258195952-2.jpg',
-    '/uploads/events/1772258195981-3.jpg',
-    '/uploads/events/1772258195986-4.jpg',
-    '/uploads/events/1772258196004-5.jpg',
     '/uploads/events/1772258936928-Untitleddesign1.jpg',
     '/uploads/events/1772258937261-Untitleddesign2.jpg',
     '/uploads/events/1772258937294-Untitleddesign.jpg',

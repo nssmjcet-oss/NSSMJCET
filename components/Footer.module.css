@@ -186,18 +186,45 @@
 }
 
 .footerBottomMotto {
-    font-family: var(--font-heading, 'Lora', serif);
-    font-size: 1.25rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     color: #17233D;
-    display: flex;
-    gap: 0.4rem;
-    transition: all 0.3s ease;
     cursor: default;
+    transition: color 0.25s ease;
+    white-space: nowrap;
 }
 
-.footerBottomMotto:hover {
+.mottoRule {
+    width: 24px;
+    height: 1.5px;
+    background: #C69A43;
+    border-radius: 99px;
+    flex-shrink: 0;
+}
+
+.mottoPrimary {
+    font-family: var(--font-display, 'Bricolage Grotesque', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #17233D;
+}
+
+.mottoItalic {
+    font-family: var(--font-serif, 'Instrument Serif', Georgia, serif);
+    font-style: italic;
+    font-size: 1.28rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1;
+    color: #4A5568;
+    transition: color 0.25s ease;
+}
+
+.footerBottomMotto:hover .mottoItalic {
     color: #C69A43;
 }
 

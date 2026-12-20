@@ -4,72 +4,113 @@ import { useEffect, useState, useRef } from 'react';
 import styles from './CustomCursor.module.css';
 
 export default function CustomCursor() {
-    const cursorRef = useRef(null);
+    const wrapperRef = useRef(null);
+    const dotRef = useRef(null);
+    const ringRef = useRef(null);
     const [isHovering, setIsHovering] = useState(false);
-    const [isMobile, setIsMobile] = useState(false);
+    const [isPressed, setIsPressed] = useState(false);
+    const [cursorLabel, setCursorLabel] = useState('');
+    const [isHidden, setIsHidden] = useState(true);
+    const [isTouch, setIsTouch] = useState(true);
 
     useEffect(() => {
-        const checkMobile = () => setIsMobile(window.matchMedia('(pointer: coarse)').matches);
-        checkMobile();
-        window.addEventListener('resize', checkMobile);
-        return () => window.removeEventListener('resize', checkMobile);
+        const check = () => {
+            const coarse = window.matchMedia('(pointer: coarse)').matches;
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            setIsTouch(coarse || reduced);
+        };
+        check();
+        window.addEventListener('resize', check);
+        return () => window.removeEventListener('resize', check);
     }, []);
 
     useEffect(() => {
-        if (isMobile) return;
+        if (isTouch) return;
 
-        const moveCursor = (e) => {
-            if (!cursorRef.current) return;
-            // Directly update CSS variables on the container to avoid React re-renders
-            cursorRef.current.style.setProperty('--cursor-x', `${e.clientX}px`);
-            cursorRef.current.style.setProperty('--cursor-y', `${e.clientY}px`);
+        const target = { x: -100, y: -100 };
+        const ringPos = { x: -100, y: -100 };
+        let rafId = null;
+
+        const tick = () => {
+            ringPos.x += (target.x - ringPos.x) * 0.16;
+            ringPos.y += (target.y - ringPos.y) * 0.16;
+
+            if (dotRef.current) {
+                dotRef.current.style.transform = `translate3d(${target.x}px, ${target.y}px, 0) translate(-50%, -50%)`;
+            }
+            if (ringRef.current) {
+                ringRef.current.style.transform = `translate3d(${ringPos.x}px, ${ringPos.y}px, 0) translate(-50%, -50%)`;
+            }
+            rafId = requestAnimationFrame(tick);
         };
 
-        const onMouseOver = (e) => {
-            const el = e.target.closest('a, button, [role="button"], input, textarea, select, label');
-            if (el) setIsHovering(true);
+        const handleMove = (e) => {
+            target.x = e.clientX;
+            target.y = e.clientY;
+            if (isHidden) setIsHidden(false);
         };
 
-        const onMouseOut = (e) => {
-            const el = e.target.closest('a, button, [role="button"], input, textarea, select, label');
-            if (el) setIsHovering(false);
+        const handleOver = (e) => {
+            const labelEl = e.target.closest?.('[data-cursor]');
+            if (labelEl) {
+                const lbl = labelEl.getAttribute('data-cursor') || '';
+                setCursorLabel(lbl);
+                setIsHovering(true);
+                return;
+            }
+            const interactive = e.target.closest?.('a, button, [role="button"], select, summary');
+            const textInput = e.target.closest?.('input, textarea');
+            if (textInput) {
+                setCursorLabel('');
+                setIsHovering(false);
+                setIsHidden(true);
+                return;
+            }
+            setIsHidden(false);
+            setCursorLabel('');
+            setIsHovering(Boolean(interactive));
         };
 
-        window.addEventListener('mousemove', moveCursor, { passive: true });
-        window.addEventListener('mouseover', onMouseOver);
-        window.addEventListener('mouseout', onMouseOut);
+        const handleDown = () => setIsPressed(true);
+        const handleUp = () => setIsPressed(false);
+        const handleLeave = () => setIsHidden(true);
+
+        rafId = requestAnimationFrame(tick);
+        window.addEventListener('mousemove', handleMove, { passive: true });
+        window.addEventListener('mouseover', handleOver, { passive: true });
+        window.addEventListener('mousedown', handleDown, { passive: true });
+        window.addEventListener('mouseup', handleUp, { passive: true });
+        document.addEventListener('mouseleave', handleLeave);
 
         return () => {
-            window.removeEventListener('mousemove', moveCursor);
-            window.removeEventListener('mouseover', onMouseOver);
-            window.removeEventListener('mouseout', onMouseOut);
+            if (rafId) cancelAnimationFrame(rafId);
+            window.removeEventListener('mousemove', handleMove);
+            window.removeEventListener('mouseover', handleOver);
+            window.removeEventListener('mousedown', handleDown);
+            window.removeEventListener('mouseup', handleUp);
+            document.removeEventListener('mouseleave', handleLeave);
         };
-    }, [isMobile]);
+    }, [isTouch, isHidden]);
 
-    if (isMobile) return null;
+    if (isTouch) return null;
 
     return (
-        <div ref={cursorRef} className={styles.cursorWrapper}>
-            {/* Dot — center of cursor */}
-            <div className={`${styles.cursorDot} ${isHovering ? styles.hovering : ''}`} />
-
-            {/* Ring — Ashoka chakra inspired */}
-            <div className={`${styles.cursorRing} ${isHovering ? styles.ringHovering : ''}`}>
-                <svg viewBox="0 0 80 80" className={styles.chakraSvg}>
-                    <circle cx="40" cy="40" r="36" stroke="currentColor" strokeWidth="2" fill="none" />
-                    {[...Array(24)].map((_, i) => (
-                        <line
-                            key={i}
-                            x1="40" y1="40"
-                            x2={40 + 35 * Math.cos((i * 15 * Math.PI) / 180)}
-                            y2={40 + 35 * Math.sin((i * 15 * Math.PI) / 180)}
-                            stroke="currentColor"
-                            strokeWidth="0.7"
-                            opacity="0.5"
-                        />
-                    ))}
-                    <circle cx="40" cy="40" r="4" stroke="currentColor" strokeWidth="1.5" fill="none" />
-                </svg>
+        <div
+            ref={wrapperRef}
+            className={`${styles.cursorWrapper} ${isHidden ? styles.hidden : ''}`}
+            aria-hidden="true"
+        >
+            <div
+                ref={dotRef}
+                className={`${styles.cursorDot} ${isHovering ? styles.hovering : ''} ${isPressed ? styles.pressed : ''}`}
+            />
+            <div
+                ref={ringRef}
+                className={`${styles.cursorRing} ${isHovering ? styles.ringHovering : ''} ${cursorLabel ? styles.ringLabeled : ''} ${isPressed ? styles.ringPressed : ''}`}
+            >
+                {cursorLabel && (
+                    <span className={styles.cursorLabel}>{cursorLabel}</span>
+                )}
             </div>
         </div>
     );

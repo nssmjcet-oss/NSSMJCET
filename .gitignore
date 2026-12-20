@@ -10,7 +10,12 @@
 
 # next.js
 /.next/
+/.next-nss-preview/
 /out/
+
+# local recovery checkpoints & backups (never commit)
+/_backup*/
+/_recovery_*/
 
 # production
 /build

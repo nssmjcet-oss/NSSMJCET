@@ -8,7 +8,7 @@
     justify-content: center;
     padding: 60px 20px;
     overflow: hidden;
-    background: radial-gradient(circle at 50% 40%, rgba(255, 153, 51, 0.12), transparent 70%);
+    background: radial-gradient(circle at 50% 40%, rgba(13, 13, 13, 0.12), transparent 70%);
 }
 
 .lettersRow {
@@ -42,7 +42,7 @@
     letter-spacing: -0.02em;
     transform-origin: center center;
     will-change: transform, color;
-    filter: drop-shadow(0 6px 24px rgba(255, 153, 51, 0.4));
+    filter: drop-shadow(0 6px 24px rgba(13, 13, 13, 0.4));
 }
 
 .badgePill {
@@ -51,9 +51,9 @@
     gap: 8px;
     padding: 6px 18px;
     border-radius: 9999px;
-    background: rgba(255, 153, 51, 0.14);
-    border: 1px solid rgba(255, 153, 51, 0.35);
-    color: #FF9933;
+    background: rgba(13, 13, 13, 0.14);
+    border: 1px solid rgba(13, 13, 13, 0.35);
+    color: #0D0D0D;
     font-size: 13px;
     font-weight: 800;
     letter-spacing: 0.1em;

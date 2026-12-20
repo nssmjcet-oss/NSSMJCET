@@ -5,8 +5,10 @@ import { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { useLanguage, getText } from '@/contexts/LanguageContext';
 import { formatDate } from '@/utils/formatters';
+import { EVENT_FALLBACK, showEventFallback } from '@/data/localEventPhotos';
 import styles from './EventModal.module.css';
-import { Sparkles, Award, FileText } from 'lucide-react';
+import { Award, FileText } from 'lucide-react';
+import { displayText } from '@/utils/display-text';
 
 import { fetchWithCache } from '@/utils/client-cache';
 
@@ -31,8 +33,8 @@ export default function EventModal({ event, onClose }) {
 
     const displayEvent = fullEvent || event;
     const title = getText(displayEvent.title, language);
-    const description = getText(displayEvent.description, language);
-    const images = displayEvent.images && displayEvent.images.length > 0 ? displayEvent.images : ['/placeholder-event.jpg'];
+    const description = displayText(getText(displayEvent.description, language));
+    const images = displayEvent.images?.length ? displayEvent.images : [EVENT_FALLBACK];
 
     const nextImage = (e) => {
         e.stopPropagation();
@@ -81,9 +83,7 @@ export default function EventModal({ event, onClose }) {
                                         sizes="(max-width: 900px) 100vw, 820px"
                                         priority
                                         unoptimized={typeof images[currentImageIndex] === 'string' && (images[currentImageIndex].startsWith('data:') || images[currentImageIndex].startsWith('/api/'))}
-                                        onError={(e) => {
-                                            if (e.target) e.target.src = '/placeholder-event.jpg';
-                                        }}
+                                        onError={showEventFallback}
                                     />
                                 </div>
                                 {images.length > 1 && (
@@ -157,11 +157,10 @@ export default function EventModal({ event, onClose }) {
                                         borderRadius: '16px'
                                     }}>
                                         <h4 style={{ color: '#FF9933', fontSize: '13px', fontWeight: '800', letterSpacing: '0.05em', textTransform: 'uppercase', marginBottom: '8px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                                            <Sparkles size={15} />
                                             <span>Event Highlights</span>
                                         </h4>
                                         <p style={{ fontSize: '14px', lineHeight: '1.6', color: '#334155', whiteSpace: 'pre-line' }}>
-                                            {displayEvent.highlights}
+                                            {displayText(displayEvent.highlights)}
                                         </p>
                                     </div>
                                 )}

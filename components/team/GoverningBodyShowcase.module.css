@@ -1,0 +1,77 @@
+.chapter {
+    --portrait-width: min(358px, max(268px, 47svh), 72vw);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+.chapter > * { grid-area: 1 / 1; }
+.focused {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(24px, 4vw, 72px);
+    padding: max(250px, 58svh) 5vw clamp(64px, 10svh, 130px);
+}
+.focused .portrait { width: min(var(--portrait-width), 42vw); height: auto; margin: 0; }
+.focused .portrait:only-child { width: var(--portrait-width); }
+.focused .portrait:nth-child(2):nth-last-child(2) { margin-top: min(6vw, 74px); }
+@media (min-width: 900px) {
+    .focused .portrait:nth-last-child(n+3), .focused .portrait:nth-last-child(n+3) ~ .portrait {
+        width: min(var(--portrait-width), 26vw);
+    }
+}
+.lineup {
+    /* A lane repeats every other slot. Leave room for the full 4:5
+       portrait at its maximum scroll scale, including its profile link. */
+    --full-height: calc(var(--portrait-width) * 1.25 * 1.06);
+    --interval: max(34svh, min(15vw,290px), calc(var(--full-height) / 2 + 16px));
+    --left-limit: calc(50% - var(--portrait-width) - 24px);
+    position: relative; z-index: 1; margin-top: 0;
+    padding-top: max(53svh, 230px); padding-bottom: max(6svh, calc(var(--portrait-width) * 1.25 - var(--interval) + 9svh));
+    pointer-events: none;
+}
+.portrait {
+    position: relative; height: var(--interval); margin-left: min(13%, var(--left-limit));
+    width: var(--portrait-width); pointer-events: none;
+}
+.lineup .portrait:nth-child(even) { margin-left: min(55%, calc(92% - var(--portrait-width))); }
+.lineup .portrait:nth-child(4n+3) { margin-left: min(22%, var(--left-limit)); }
+.lineup .portrait:nth-child(4n) { margin-left: min(63%, calc(95% - var(--portrait-width))); }
+
+/* The two lanes repeat every other slot. Scale the desktop composition
+   down as a unit so the central title remains visible between faces. */
+@media (max-width: 830px) {
+    .chapter { --portrait-width: min(40vw, 268px, max(190px, 39svh)); }
+    .lineup {
+        --interval: max(calc(var(--full-height) / 2 + 18px), min(23svh, 45vw));
+        padding-top: max(37svh, 175px);
+        padding-bottom: max(12svh, calc(var(--full-height) - var(--interval) + 10svh));
+    }
+    .lineup .portrait:nth-child(4n+1) { margin-left: 4%; }
+    .lineup .portrait:nth-child(4n+2) { margin-left: calc(94% - var(--portrait-width)); }
+    .lineup .portrait:nth-child(4n+3) { margin-left: 6%; }
+    .lineup .portrait:nth-child(4n) { margin-left: calc(95% - var(--portrait-width)); }
+    .focused {
+        gap: 24px 6vw;
+        padding: max(37svh, 175px) 4vw max(86px, 10svh);
+        align-content: flex-start;
+    }
+    .focused .portrait:only-child { width: min(56vw, 300px); }
+    .focused .portrait:nth-child(2) { margin-top: min(12vw, 72px); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .chapter { display: block; }
+    .portrait > div > div { transform: none !important; }
+    .lineup, .focused {
+        display: grid;
+        grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr));
+        gap: 30px 16px;
+        width: min(760px,87%);
+        margin: 0 auto;
+        padding: 20px 0 60px;
+    }
+    .chapter :is(.lineup,.focused) .portrait:nth-child(n) { width: 100%; margin: 0; height: auto; }
+}

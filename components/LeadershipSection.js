@@ -5,7 +5,8 @@ import styles from './LeadershipSection.module.css';
 import { motion } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { Quote, Sparkles, Building2 } from 'lucide-react';
+import { Building2 } from 'lucide-react';
+import { displayText } from '@/utils/display-text';
 import { fetchWithCache } from '@/utils/client-cache';
 
 export default function LeadershipSection() {
@@ -62,7 +63,6 @@ export default function LeadershipSection() {
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
                     >
-                        <Sparkles size={13} />
                         <span>Executive Guidance</span>
                     </motion.div>
                     <motion.h2
@@ -167,11 +167,8 @@ function LeaderTeamCard({ item, language, index }) {
 
                 {/* Hover Quote Overlay — Slides up and reveals quote on cursor hover */}
                 <div className={styles.quoteOverlay}>
-                    <div className={styles.quoteIconCircle}>
-                        <Quote size={28} className={styles.quoteIcon} />
-                    </div>
                     <blockquote className={styles.quoteMessage}>
-                        &ldquo;{quote}&rdquo;
+                        &ldquo;{displayText(quote)}&rdquo;
                     </blockquote>
                     <div className={styles.quoteDivider} />
                     <div className={styles.quoteAuthor}>

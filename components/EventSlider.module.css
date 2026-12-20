@@ -1,271 +1,344 @@
 .eventSection {
-    padding: var(--space-20) 0;
-    overflow: hidden;
     position: relative;
-}
-
-.sectionTitle {
-    font-size: clamp(2.2rem, 8vw, 4rem);
-    font-weight: 800;
-    margin-bottom: var(--space-10);
-    text-align: center;
-    letter-spacing: -1.5px;
-    color: #111111; /* Changed to dark for visibility */
-    text-transform: uppercase;
-    padding: 0 var(--space-4);
-    position: relative;
-}
-
-.sectionTitle::after {
-    content: '';
-    position: absolute;
-    bottom: -15px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 100px;
-    height: 5px;
-    background: var(--gradient-green);
-    border-radius: var(--radius-full);
-}
-
-.emptyState {
-    text-align: center;
-    padding: 3rem 2rem;
-    background: rgba(var(--color-primary-rgb), 0.03);
-    backdrop-filter: blur(10px);
-    border-radius: 24px;
-    border: 1px dashed var(--marvel-border);
-    color: var(--marvel-text-dim);
-    font-weight: 700;
-    font-size: 1.1rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-[data-theme='light'] .emptyState {
-    color: #475569 !important;
-    background: #f8fafc;
-    border-color: #e2e8f0;
-}
-
-.sliderWrapper {
     width: 100%;
-    margin-top: 2rem;
-    cursor: grab;
-    position: relative;
+    padding: clamp(56px, 7vw, 96px) 0 clamp(64px, 8vw, 108px);
     overflow: hidden;
+    background: transparent;
+    color: var(--ink-primary, #0D0D0D);
+    isolation: isolate;
 }
 
-.sliderTrack {
-    display: flex;
-    gap: 2rem;
-    padding: 2rem 0;
-    width: max-content;
-    will-change: transform;
-    /* CSS animation always starts from translateX(0) — no JS timing issues */
-    animation: scrollTrack 30s linear infinite;
-    animation-play-state: running;
-}
-
-@keyframes scrollTrack {
-    0% {
-        transform: translateX(0);
-    }
-
-    100% {
-        transform: translateX(-33.333%);
-    }
-}
-
-.eventCard {
-    width: 380px;
-    background: #ffffff; /* Pure white crisp card */
-    border-radius: 24px; /* Sleeker, less bubbly border radius */
-    border: 1px solid #f1f5f9; /* Extremely subtle border */
-    overflow: hidden;
-    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.04); /* very soft base shadow */
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
-    will-change: transform, box-shadow;
-    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-    cursor: pointer;
-}
-
-.eventCard:hover {
-    transform: translateY(-8px);
-    background: #ffffff;
-    border-color: #e2e8f0;
-    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.1); /* Elegant lift shadow */
-}
-
-.imageWrapper {
-    position: relative;
-    height: 210px;
-    overflow: hidden;
-}
-
-.image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.eventCard:hover .image {
-    transform: scale(1.1); /* Cinematic Zoom */
-}
-
-.imageOverlay {
+/* Subtle Kobra-style perspective dotted ground beneath the carousel */
+.dottedGround {
     position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(0,0,0,0.4) 0%, transparent 40%);
-    opacity: 0;
-    transition: opacity 0.5s ease;
+    left: -10%;
+    right: -10%;
+    bottom: -6%;
+    height: 44%;
+    background-image: radial-gradient(circle, rgba(13, 13, 13, 0.22) 1.15px, transparent 1.35px);
+    background-size: 22px 22px;
+    transform: perspective(520px) rotateX(62deg);
+    transform-origin: center bottom;
+    mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.18) 55%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to top, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.18) 55%, transparent 100%);
     pointer-events: none;
-    z-index: 1;
+    z-index: 0;
 }
 
-.eventCard:hover .imageOverlay {
-    opacity: 1;
-}
-
-.dateBadge {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    background: #ffffff;
-    padding: 0.5rem 1rem;
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-    border: 1px solid #f1f5f9;
+.inner {
+    position: relative;
     z-index: 2;
-    transition: all 0.4s ease;
-}
-
-.eventCard:hover .dateBadge {
-    transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
-}
-
-.day {
-    font-size: 1.3rem;
-    font-weight: 900;
-    color: #0f172a;
-    line-height: 1;
-    white-space: nowrap;
-}
-
-.month {
-    font-size: 0.75rem;
-    font-weight: 700;
-    color: #64748b;
-    text-transform: uppercase;
-    margin-top: 2px;
-}
-
-.cardContent {
-    padding: 1.5rem;
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 clamp(16px, 4vw, 32px);
     display: flex;
     flex-direction: column;
-    flex-grow: 1;
+    align-items: center;
 }
 
-.eventTitle {
-    font-size: 1.35rem;
-    font-weight: 800;
-    color: #0f172a; /* Slate 900 */
-    margin-bottom: 0.5rem;
-    line-height: 1.3;
-    letter-spacing: -0.5px;
+/* Top Counter: 03 OF 12 */
+.counterRow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.78rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(13, 13, 13, 0.72);
+    margin-bottom: 10px;
 }
 
-.eventDescription {
-    font-size: 0.95rem;
-    color: #475569; /* Slate 600 */
-    margin-bottom: 1.5rem;
-    line-height: 1.6;
-    height: 3.2rem;
+.counterNumWrap {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.1ch;
+    height: 1.25em;
     overflow: hidden;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-}
-
-.cardFooter {
-    margin-top: auto;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(0, 0, 0, 0.05);
-}
-
-.location {
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.85rem;
-    color: #64748b;
+    color: #0D0D0D;
     font-weight: 600;
 }
 
-.viewBtn {
-    background: none;
-    border: none;
-    color: #2563eb; /* Crisp e-cell style primary blue/anchor color */
-    font-weight: 700;
-    font-size: 0.9rem;
+.counterNum {
+    display: inline-block;
+    line-height: 1.25em;
+}
+
+/* Large Minimal Centered Heading */
+.sectionTitle {
+    margin: 0 0 clamp(26px, 4vw, 44px);
+    font-family: var(--font-display, 'Bricolage Grotesque', sans-serif);
+    font-size: clamp(2.6rem, 6vw, 4.75rem);
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    text-align: center;
+    color: #0D0D0D;
+}
+
+/* Central 3D Fan Stage */
+.fanViewport {
+    position: relative;
+    width: 100%;
+    height: clamp(325px, 40vw, 445px);
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    justify-content: center;
+    perspective: 1100px;
+    touch-action: pan-y;
+    outline: none;
+    user-select: none;
+}
+
+.fanStage {
+    position: relative;
+    width: clamp(240px, 23vw, 316px);
+    aspect-ratio: 4 / 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fanCard {
+    position: absolute;
+    inset: 0;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #141414;
+    border: 1px solid rgba(13, 13, 13, 0.08);
+    box-shadow: 0 22px 48px -18px rgba(0, 0, 0, 0.28);
     cursor: pointer;
-    transition: all 0.2s;
+    transform-origin: center bottom;
+    will-change: transform, opacity;
+    padding: 0;
 }
 
-.viewBtn:hover {
-    color: var(--color-primary-dark);
-    gap: 0.6rem;
+.fanCardActive {
+    box-shadow: 0 28px 60px -16px rgba(0, 0, 0, 0.34);
+    border-color: rgba(13, 13, 13, 0.14);
 }
 
-@media (max-width: 1024px) {
-    .eventCard {
-        width: 300px;
+.fanCardImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Soft atmospheric veil on non-active cards for Kobra depth fade */
+.cardVeil {
+    position: absolute;
+    inset: 0;
+    background: rgba(244, 243, 239, 0.92);
+    pointer-events: none;
+    transition: opacity 0.34s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Info Row flanked by circular < and > arrows (exact Screenshot 1 geometry) */
+.infoRow {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    margin-top: clamp(20px, 3vw, 34px);
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) 44px;
+    align-items: center;
+    gap: clamp(12px, 3vw, 28px);
+}
+
+.arrowBtn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid #DCD3C2;
+    background: #FFFCF5;
+    color: #17233D;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 12px -6px rgba(23, 35, 61, 0.16);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.arrowBtn:hover {
+    background: #0D0D0D;
+    color: #F4F3EF;
+    border-color: #0D0D0D;
+    transform: scale(1.06);
+}
+
+.arrowBtn:active {
+    transform: scale(0.95);
+}
+
+.infoCenter {
+    min-height: 62px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.eventTitle {
+    margin: 0;
+    font-family: var(--font-display, 'Bricolage Grotesque', sans-serif);
+    font-size: clamp(1.15rem, 2.2vw, 1.55rem);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: #0D0D0D;
+    max-width: 520px;
+}
+
+.eventMeta {
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-family: var(--font-sans, 'Inter', sans-serif);
+    font-size: 0.86rem;
+    color: rgba(13, 13, 13, 0.62);
+}
+
+.metaSep {
+    opacity: 0.45;
+}
+
+/* Action Row: Explore Event Pill + Minimal Pause/Play */
+.actionRow {
+    margin-top: clamp(18px, 2.4vw, 24px);
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.exploreBtn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    border-radius: 9999px;
+    background: #0D0D0D;
+    color: #F4F3EF;
+    border: 1px solid #0D0D0D;
+    font-family: var(--font-sans, 'Inter', sans-serif);
+    font-size: 0.86rem;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+    box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.42);
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                background-color 0.22s ease,
+                box-shadow 0.24s ease;
+}
+
+.exploreBtn:hover {
+    background: #242424;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px -10px rgba(0, 0, 0, 0.5);
+}
+
+.exploreBtn:active {
+    transform: translateY(0) scale(0.97);
+}
+
+.playToggle {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #DCD3C2;
+    background: #FFFCF5;
+    color: #17233D;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.playToggle:hover {
+    background: #0D0D0D;
+    color: #F4F3EF;
+    border-color: #0D0D0D;
+}
+
+.loadingState,
+.emptyState {
+    text-align: center;
+    padding: 3rem 1rem;
+    font-family: var(--font-mono, monospace);
+    font-size: 0.82rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(13, 13, 13, 0.55);
+}
+
+/* Tablet */
+@media (max-width: 959px) {
+    .fanViewport {
+        height: 345px;
+    }
+    .fanStage {
+        width: 248px;
     }
 }
 
-@media (max-width: 768px) {
-    .eventCard {
-        width: 280px;
-    }
-
-    .sectionTitle {
-        font-size: var(--text-3xl);
-        letter-spacing: -1px;
-    }
-
+/* Mobile Phones — crisp 3-card fan clearly visible without horizontal overflow */
+@media (max-width: 600px) {
     .eventSection {
-        padding: var(--space-12) 0;
+        padding: 48px 0 58px;
+    }
+    .fanViewport {
+        height: 300px;
+    }
+    .fanStage {
+        width: clamp(192px, 54vw, 236px);
+    }
+    .fanCard {
+        border-radius: 14px;
+    }
+    .infoRow {
+        grid-template-columns: 44px minmax(0, 1fr) 44px;
+        gap: 10px;
+        margin-top: 18px;
+    }
+    .arrowBtn {
+        width: 44px;
+        height: 44px;
+    }
+    .eventTitle {
+        font-size: 1.05rem;
+    }
+    .eventMeta {
+        font-size: 0.78rem;
+    }
+    .exploreBtn {
+        padding: 11px 22px;
+        font-size: 0.82rem;
+    }
+    .dottedGround {
+        height: 34%;
+        background-size: 18px 18px;
     }
 }
 
-@media (max-width: 480px) {
-    .eventCard {
-        width: 260px;
-    }
-
-    .sectionTitle {
-        font-size: var(--text-2xl);
-        letter-spacing: -0.5px;
-        margin-bottom: var(--space-6);
-    }
-
-    .sliderTrack {
-        gap: 1.2rem;
+@media (prefers-reduced-motion: reduce) {
+    .cardVeil {
+        transition: none;
     }
 }
+
+.fanViewport:focus-visible, .fanCard:focus-visible { outline: 3px solid #136344; outline-offset: 4px; }
+.playToggle { min-width: 44px; min-height: 44px; }

@@ -12,6 +12,7 @@ import EventSlider from '@/components/EventSlider';
 import EventsPortalBanner from '@/components/EventsPortalBanner';
 import EventModal from '@/components/EventModal';
 import DevelopersSection from '@/components/DevelopersSection';
+import HRSEHomeHero from '@/components/HRSEHomeHero';
 import { Sparkles, ArrowRight, Camera } from 'lucide-react';
 import { fetchWithCache } from '@/utils/client-cache';
 
@@ -197,112 +198,16 @@ export default function Home() {
 
     return (
         <div className={styles.home} data-language={language}>
-            {/* 1. Hero Section — Editorial Campus & Service Hero */}
-            <section className={styles.hero}>
-                <div className={styles.heroBackdrop}>
-                    <div className={styles.heroGlowWarm} />
-                    <div className={styles.heroGlowNavy} />
-                </div>
-
-                <div className={`container ${styles.heroContainer}`} style={{ position: 'relative', zIndex: 2 }}>
-                    <motion.div
-                        className={styles.heroGrid}
-                        initial="initial"
-                        animate="animate"
-                        variants={{
-                            initial: { opacity: 0 },
-                            animate: {
-                                opacity: 1,
-                                transition: { staggerChildren: 0.15, delayChildren: 0.1 }
-                            }
-                        }}
-                    >
-                        {/* Left Column: Authentic Brand Narrative */}
-                        <div className={styles.heroTextCol}>
-                            {/* Eyebrow Pill */}
-                            <motion.div className={styles.heroBadge} variants={dreamyReveal}>
-                                <span className={styles.heroBadgeDot} />
-                                <span className={styles.heroBadgeText}>MUFFAKHAM JAH COLLEGE OF ENGINEERING &amp; TECHNOLOGY</span>
-                            </motion.div>
-
-                            {/* Main Title with NSS Identity */}
-                            <motion.h1 className={styles.heroHeading} variants={dreamyReveal}>
-                                <span className={styles.heroHeadingSub}>{heroData?.subtitle?.[language] || heroData?.subtitle?.en || 'NSS MJCET CHAPTER · STUDENT VOLUNTEER CORPS'}</span>
-                                <span className={styles.heroHeadingMain}>{heroData?.title?.[language] || heroData?.title?.en || 'National Service Scheme'}</span>
-                            </motion.h1>
-
-                            {/* Official Motto Callout */}
-                            <motion.div className={styles.heroMottoBanner} variants={dreamyReveal}>
-                                <span className={styles.heroMottoQuote}>“</span>
-                                <span className={styles.heroMottoText}>{heroData?.motto?.[language] || heroData?.motto?.en || 'NOT ME BUT YOU'}</span>
-                                <span className={styles.heroMottoQuote}>”</span>
-                            </motion.div>
-
-                            {/* Mission description */}
-                            <motion.p className={styles.heroDescText} variants={dreamyReveal}>
-                                {heroData?.content?.[language] || heroData?.content?.en || 'Building responsible citizens through service, leadership, and meaningful community impact across society.'}
-                            </motion.p>
-
-                            {/* Action Buttons */}
-                            <motion.div className={styles.heroActionButtons} variants={dreamyReveal}>
-                                <Link href="#events" className="marvelous-btn marvelous-btn-primary marvelous-btn-lg">
-                                    Explore Our Activities
-                                </Link>
-                                <Link href="/volunteer" className="marvelous-btn marvelous-btn-outline marvelous-btn-lg">
-                                    Become a Volunteer
-                                </Link>
-                            </motion.div>
-
-                            {/* Quick Stats Pill Strip */}
-                            <motion.div className={styles.heroTrustStrip} variants={dreamyReveal}>
-                                <div className={styles.heroTrustItem}>
-                                    <strong>{heroData?.volunteers || stats.volunteers || '500'}+</strong>
-                                    <span>Volunteers</span>
-                                </div>
-                                <div className={styles.heroTrustDivider} />
-                                <div className={styles.heroTrustItem}>
-                                    <strong>{heroData?.events || stats.events || '50'}+</strong>
-                                    <span>Events</span>
-                                </div>
-                                <div className={styles.heroTrustDivider} />
-                                <div className={styles.heroTrustItem}>
-                                    <strong>{heroData?.serviceHours || stats.serviceHours || '10000'}+</strong>
-                                    <span>Service Hrs</span>
-                                </div>
-                            </motion.div>
-                        </div>
-
-                        {/* Right Column: Hero Visual Showcase */}
-                        <motion.div className={styles.heroCardCol} variants={dreamyReveal}>
-                            <div className={styles.heroCardFrame}>
-                                <div className={styles.heroCardImgWrap}>
-                                    <Image
-                                        src={heroData?.image || '/uploads/nss-team-hero.jpg'}
-                                        alt="NSS MJCET Volunteer Team"
-                                        fill
-                                        priority
-                                        unoptimized={typeof heroData?.image === 'string' && heroData.image.startsWith('data:')}
-                                        className={styles.heroCardImg}
-                                        style={{ objectFit: 'cover', objectPosition: 'center center' }}
-                                    />
-                                    <div className={styles.heroCardImgGlow} />
-                                </div>
-
-                                {/* Floating Official NSS Emblem Badge */}
-                                <div className={styles.heroEmblemFloat}>
-                                    <Image
-                                        src="/uploads/nss-logo.png"
-                                        alt="NSS Emblem"
-                                        width={60}
-                                        height={60}
-                                        priority
-                                    />
-                                </div>
-                            </div>
-                        </motion.div>
-                    </motion.div>
-                </div>
-            </section>
+            {/* 1. HRSE-Inspired Splash Screen, ASCII "NOT ME BUT YOU", Floating Event Photos */}
+            <HRSEHomeHero
+                fallbackTitle={displayHeroTitle}
+                fallbackDescription={displayHeroDesc}
+                volunteerLabel={getText(translations.hero.joinBtn, language)}
+                allEvents={allEvents}
+                heroData={heroData}
+                stats={stats}
+                language={language}
+            />
 
             {/* 2. Inspiration Section (Gandhi, Vivekananda, Ambedkar + NSS Motto) */}
             <MottoSection language={language} variants={dreamyReveal} />
@@ -374,7 +279,7 @@ export default function Home() {
             <LeadershipSection />
 
             {/* 5. Events Slider — placed right before Our Impact */}
-            <EventSlider onViewDetails={setSelectedEvent} />
+            <EventSlider onViewDetails={setSelectedEvent} detailsOpen={Boolean(selectedEvent)} />
 
             {/* 6. Our Impact (Dynamic Stats Counter) */}
             <section className={styles.stats}>

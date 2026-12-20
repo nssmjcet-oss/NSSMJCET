@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import styles from './MUNLetterAnimation.module.css';
-import { Sparkles, Compass } from 'lucide-react';
+import { Compass } from 'lucide-react';
 
 export default function MUNLetterAnimation({
     title = 'MUNX NSS',
@@ -41,7 +41,6 @@ export default function MUNLetterAnimation({
         <div ref={containerRef} className={styles.munContainer}>
             {tag && (
                 <div className={styles.badgePill}>
-                    <Sparkles size={14} />
                     <span>{tag}</span>
                 </div>
             )}

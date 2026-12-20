@@ -18,7 +18,7 @@
     font-weight: 900;
     text-transform: uppercase;
     letter-spacing: 5px;
-    color: #FF9933;
+    color: #0D0D0D;
     margin-bottom: 0.5rem;
 }
 
@@ -27,7 +27,7 @@
     font-weight: 900;
     letter-spacing: -2px;
     text-transform: uppercase;
-    background: linear-gradient(135deg, #FF9933 0%, #e07000 40%, #138808 100%);
+    background: linear-gradient(135deg, #0D0D0D 0%, #e07000 40%, #1B2A6B 100%);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -83,8 +83,8 @@
 .memberCard:hover .cardInner {
     transform: translateY(-8px);
     background: #ffffff;
-    box-shadow: 0 30px 60px -15px rgba(255, 153, 51, 0.2);
-    border-color: rgba(255, 153, 51, 0.3);
+    box-shadow: 0 30px 60px -15px rgba(13, 13, 13, 0.2);
+    border-color: rgba(13, 13, 13, 0.3);
 }
 
 /* Photo */
@@ -95,7 +95,7 @@
     position: relative;
     z-index: 3;
     padding: 4px;
-    background: linear-gradient(135deg, #FF9933, #138808);
+    background: linear-gradient(135deg, #0D0D0D, #1B2A6B);
     flex-shrink: 0;
 }
 
@@ -129,7 +129,7 @@
     position: absolute;
     inset: -1px;
     border-radius: 24px;
-    background: linear-gradient(135deg, rgba(255, 153, 51, 0.5), transparent 60%);
+    background: linear-gradient(135deg, rgba(13, 13, 13, 0.5), transparent 60%);
     z-index: 0;
     opacity: 0;
     transition: opacity 0.4s ease;
@@ -161,7 +161,7 @@
 .designation {
     font-size: 0.8rem;
     font-weight: 800;
-    color: #FF9933;
+    color: #0D0D0D;
     text-transform: uppercase;
     letter-spacing: 1px;
     margin: 0 0 1rem;

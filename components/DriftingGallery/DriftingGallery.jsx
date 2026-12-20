@@ -203,7 +203,7 @@ function assignPhotosDispersed(positions, momentsLength) {
     return assigned;
 }
 
-export default function DriftingGallery({ initialMoments = [], initialSettings = {} }) {
+export default function DriftingGallery({ initialMoments = [], initialSettings = {}, interactive = true, children }) {
     const { language } = useLanguage();
     const containerRef = useRef(null);
     const cardElsRef = useRef([]);
@@ -267,6 +267,7 @@ export default function DriftingGallery({ initialMoments = [], initialSettings =
             }
         } catch {}
 
+        if (!interactive) return;
         let seen = false;
         try {
             seen = !!localStorage.getItem('nssGalleryDragHintSeen');
@@ -297,7 +298,7 @@ export default function DriftingGallery({ initialMoments = [], initialSettings =
             clearTimeout(showTimer);
             clearTimeout(hideTimer);
         };
-    }, [settings.allowDrag, settings.showDragHint]);
+    }, [interactive, settings.allowDrag, settings.showDragHint]);
 
     // Keep cardsDataRef in sync
     useEffect(() => {
@@ -310,10 +311,10 @@ export default function DriftingGallery({ initialMoments = [], initialSettings =
     useEffect(() => {
         setPortalMounted(true);
 
-        fetch('/api/gallery?t=' + Date.now(), { cache: 'no-store' })
+        fetch('/api/gallery')
             .then((r) => r.json())
             .then((data) => {
-                if (data.photos && data.photos.length > 0) {
+                if (data.photos?.some(photo => !photo.src?.startsWith('/gallery-placeholders/'))) {
                     setMoments(data.photos);
                     // Rebuild card layout with the real photo pool so photo assignment
                     // reflects the actual DB photos (fixes 'only new photos on mobile').
@@ -575,8 +576,9 @@ export default function DriftingGallery({ initialMoments = [], initialSettings =
 
     // Auto-spotlight
     useEffect(() => {
-        if (!settings.autoSpotlight || hasInteractedRef.current || cardsData.length === 0) return;
+        if (!interactive || !settings.autoSpotlight || hasInteractedRef.current || cardsData.length === 0) return;
 
+        let closeTimer;
         const delayMs = (settings.spotlightDelay || 6) * 1000;
         spotlightTimerRef.current = setTimeout(() => {
             if (!hasInteractedRef.current && cardsData.length > 0) {
@@ -587,7 +589,7 @@ export default function DriftingGallery({ initialMoments = [], initialSettings =
                 const card = cardsData[randomIdx];
                 if (card) {
                     setEnlargedMomentIndex(card.momentIndex);
-                    setTimeout(() => {
+                    closeTimer = setTimeout(() => {
                         setEnlargedMomentIndex((prev) => (prev === card.momentIndex ? null : prev));
                     }, 2500);
                 }
@@ -595,9 +597,10 @@ export default function DriftingGallery({ initialMoments = [], initialSettings =
         }, delayMs);
 
         return () => {
+            clearTimeout(closeTimer);
             if (spotlightTimerRef.current) clearTimeout(spotlightTimerRef.current);
         };
-    }, [cardsData, settings.autoSpotlight, settings.spotlightDelay]);
+    }, [interactive, cardsData, settings.autoSpotlight, settings.spotlightDelay]);
 
     // Pointer move (lens effect)
     const handlePointerMove = (e) => {
@@ -836,6 +839,7 @@ export default function DriftingGallery({ initialMoments = [], initialSettings =
                             sizes="(max-width: 640px) 90vw, 65vh"
                             priority
                             className={styles.enlargedImg}
+                            unoptimized={typeof activeMoment.src === 'string' && activeMoment.src.startsWith('/api/')}
                         />
                     </div>
 
@@ -864,6 +868,7 @@ export default function DriftingGallery({ initialMoments = [], initialSettings =
 
     return (
         <div className={styles.fullScreenWrapper}>
+            {children}
             {/* Floating Menu Button & NSS Logo */}
             <GalleryMenu
                 showLogo={settings.showLogo}
@@ -872,7 +877,7 @@ export default function DriftingGallery({ initialMoments = [], initialSettings =
             />
 
             {/* Optional Header Text (controlled via admin settings) */}
-            {settings.showHeader && (
+            {interactive && settings.showHeader && (
                 <div className={styles.heroOverlay}>
                     <div className="container">
                         <motion.div
@@ -908,6 +913,8 @@ export default function DriftingGallery({ initialMoments = [], initialSettings =
             {/* Drifting Field */}
             <section
                 ref={containerRef}
+                inert={interactive ? undefined : ''}
+                style={{ opacity: 'calc(.48 + .52 * var(--intro, 1))', transform: 'scale(calc(.87 + .13 * var(--intro, 1)))' }}
                 className={styles.fieldContainer}
                 onPointerMove={handlePointerMove}
                 onPointerLeave={handlePointerLeave}
@@ -961,6 +968,7 @@ export default function DriftingGallery({ initialMoments = [], initialSettings =
                                         sizes={`${card.size}px`}
                                         className={styles.cardImg}
                                         loading="lazy"
+                                        unoptimized={typeof thumbUrl === 'string' && thumbUrl.startsWith('/api/')}
                                     />
                                 </div>
                             </div>
@@ -970,7 +978,7 @@ export default function DriftingGallery({ initialMoments = [], initialSettings =
             </section>
 
             {/* Drag Hint Pill */}
-            {(settings.allowDrag ?? true) && (settings.showDragHint ?? true) && (
+            {interactive && (settings.allowDrag ?? true) && (settings.showDragHint ?? true) && (
                 <aside
                     className={`${styles.dragHintPill} ${hintVisible ? styles.dragHintVisible : styles.dragHintHidden}`}
                     aria-live="polite"

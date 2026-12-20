@@ -18,7 +18,7 @@ export default function PublicShell({ children }) {
         <main className="marvelous-theme">
             {!isGallery && <TopProgressBar />}
             {!isGallery && <Navbar />}
-            {children}
+            {isGallery ? children : <div key={pathname} className="nss-page-enter">{children}</div>}
             {!isGallery && <Footer />}
         </main>
     );

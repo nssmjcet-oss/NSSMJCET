@@ -1,0 +1,186 @@
+.card {
+    --ink: #17233d;
+    --ivory: #fffdf4;
+    --saffron: #fa932e;
+    position: relative;
+    width: 100%;
+    container-type: inline-size;
+    pointer-events: auto;
+    perspective: 1150px;
+    color: var(--ink);
+}
+.print {
+    position: relative;
+    transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .24s ease-out, box-shadow .35s ease;
+    box-shadow: 0 16px 34px -18px #17233d50;
+}
+.frame {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #18243d;
+    color: var(--ivory);
+}
+.photo {
+    object-fit: cover;
+    object-position: center 25%;
+    transition: transform .72s cubic-bezier(.22,1,.36,1);
+}
+.placeholder {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font: italic 400 24cqw/1 var(--font-serif);
+}
+.shade { position: absolute; inset: 0; background: linear-gradient(0deg, #131d343d, transparent 32%); }
+.print::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    z-index: 3;
+    background: radial-gradient(ellipse 65% 75% at var(--shine,50%) -5%, #fffce853, transparent 90%);
+    transition: opacity .26s;
+}
+.card .panelToggle {
+    position: absolute;
+    inset: 0;
+    z-index: 4;
+    background: none;
+    border: none;
+    width: 100%;
+    padding: 0;
+    cursor: pointer;
+}
+.linkedin {
+    position: absolute;
+    width: 38px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fffcf2ed;
+    color: var(--ink);
+    transition: background .25s ease, transform .38s ease, color .25s;
+}
+.linkedin { z-index: 5; bottom: 12px; right: 12px; }
+.linkedin svg { height: 18px; width: 18px; }
+.linkedin:is(:hover,:focus-visible) { background: var(--saffron); color: #17233d; transform: translateY(-3px); }
+.panelToggle:focus-visible, .linkedin:focus-visible { outline: 3px solid #ce5d17; outline-offset: -4px; }
+.meta { text-align: left; }
+.meta h3 {
+    font: 650 clamp(.9rem, 8.3cqw, 1.2rem)/1.14 var(--font-sans);
+    color: inherit;
+    letter-spacing: -.02em;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+.meta p {
+    color: #505c72;
+    font: 550 clamp(.64rem, 4.9cqw, .73rem)/1.35 var(--font-sans);
+    letter-spacing: .055em;
+    text-transform: uppercase;
+    margin: .54em 0 0;
+    overflow-wrap: anywhere;
+}
+.reveal {
+    position: absolute;
+    inset: auto 0 0;
+    background: var(--ink);
+    color: var(--ivory);
+    padding: 12px 48px 12px 10px;
+    min-height: 51px;
+    display: flex;
+    align-items: center;
+    transform: translateY(101%);
+    transition: transform .34s cubic-bezier(.22,1,.36,1);
+}
+.reveal > span {
+    font: 650 clamp(.64rem, 5cqw, .77rem)/1.25 var(--font-sans);
+    letter-spacing: .025em;
+}
+.office .print { border-radius: 4px 4px 4px 10cqw; overflow: hidden; }
+.office .shade { background: linear-gradient(0deg,#0c142bf7,#0e182fe0 12%,transparent 48%); }
+.office .meta {
+    position: absolute;
+    bottom: 6%;
+    left: 7.5%;
+    right: 54px;
+    color: #fffdf4;
+    text-shadow: 0 1px 5px #11192b88;
+    transition: color .21s;
+}
+.office .meta h3 { font-size: clamp(1.1rem, 7.6cqw, 1.74rem); text-wrap: balance; }
+.office .meta p { transition: color .21s; color: #ffe1ad; font-weight: 650; font-size: clamp(.6rem,3.45cqw,.77rem); }
+.office .meta::before {
+    content: '';
+    width: 12cqw;
+    height: 2px;
+    display: block;
+    margin-bottom: 3cqw;
+    background: linear-gradient(90deg,#ff9836 33%,#fff 33% 67%,#6abd6d 67%);
+}
+.office .linkedin { right: 11px; bottom: 6%; }
+/* On request the whole print turns into a signed quotation. The name,
+   title and LinkedIn stay in place on both sides. */
+.office .reveal {
+    inset: 0;
+    padding: 12% 8% 38%;
+    opacity: 0;
+    transform: none;
+    background: linear-gradient(135deg,#fff7e3,#fffdf6 64%,#e3ebf3);
+    color: var(--ink);
+    transition: opacity .21s;
+}
+.reveal blockquote {
+    font: 400 clamp(1.03rem, 8.3cqw, 1.82rem)/1.13 var(--font-serif);
+    letter-spacing: -.015em;
+    margin: 0;
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+    transform: translateY(12px);
+    transition: transform .36s ease;
+}
+.office[data-open="true"] .reveal { opacity: 1; }
+.office[data-open="true"] blockquote { transform: none; }
+.office[data-open="true"] .meta { color: var(--ink); text-shadow: none; }
+.office[data-open="true"] .meta p { color: #a04814; }
+.office[data-open="true"] .linkedin { color: white; background: var(--ink); }
+.committee .print { background: var(--ivory); padding: 5px; border: 1px solid #18243d21; }
+.committee .meta { padding: 10px 6px 8px; }
+.committee[data-lead="true"] .print { border-top: 3px solid #d97822; }
+.committee .linkedin { width: 32px; height: 32px; }
+.committee .linkedin { right: 7px; bottom: 8px; }
+.committee[data-open="true"] .reveal { transform: none; }
+@media (hover:hover) and (pointer:fine) {
+    .card:hover .photo { transform: scale(1.025); }
+    .card[data-open="false"]:hover .print::after { opacity: 1; }
+    .card:hover .print { box-shadow: 0 18px 34px -16px #17233d68; }
+}
+@container (max-width: 256px) {
+    .office .meta { inset: auto 6% 6%; }
+    .office .meta h3 { font-size: clamp(.79rem, 7.6cqw, 1.15rem); line-height: 1.07; }
+    .office .meta p { font-size: clamp(.56rem, 5.1cqw, .7rem); line-height: 1.18; letter-spacing: .025em; }
+    .office .shade { background: linear-gradient(0deg,#0c142bfb,#0e182fe3 15%,transparent 61%); }
+    .office .linkedin { top: 6px; right: 6px; bottom: auto; width: 30px; height: 30px; }
+    .office .reveal { padding: 36px 7% 6%; }
+    .office .reveal blockquote { font-size: clamp(.73rem, 8.65cqw, 1.26rem); line-height: 1.11; }
+    .office[data-open="true"] .meta { visibility: hidden; }
+    .linkedin svg { height: 15px; width: 15px; }
+}
+@container (max-width: 158px) {
+    .committee .print { padding: 3px; }
+    .committee .meta { padding: 7px 3px 5px; }
+    .committee .meta h3 { font-size: clamp(.76rem, 8.8cqw, .87rem); }
+    .committee .meta p { font-size: .58rem; line-height: 1.2; letter-spacing: .015em; }
+    .committee .linkedin { width: 28px; height: 28px; bottom: 5px; right: 5px; }
+    .committee .reveal { padding: 8px 34px 8px 6px; min-height: 39px; }
+    .committee .reveal > span { font-size: .56rem; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .card *, .card .print::after { transition: none; }
+    .card:hover .photo { transform: none; }
+}

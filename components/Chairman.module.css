@@ -34,7 +34,7 @@
 .chairmanCard:hover {
     box-shadow:
         0 30px 100px -20px rgba(0, 0, 0, 0.5),
-        0 0 40px -10px rgba(19, 136, 8, 0.2);
+        0 0 40px -10px rgba(27, 42, 107, 0.2);
 }
 
 .cardInner {
@@ -103,7 +103,7 @@
     position: absolute;
     inset: -2px;
     border-radius: 22px;
-    background: linear-gradient(135deg, rgba(19, 136, 8, 0.4), transparent 60%);
+    background: linear-gradient(135deg, rgba(27, 42, 107, 0.4), transparent 60%);
     z-index: -1;
     opacity: 0;
     transition: opacity 0.4s ease;
@@ -118,7 +118,7 @@
     top: 15px;
     right: 15px;
     padding: 6px 12px;
-    background: rgba(19, 136, 8, 0.8);
+    background: rgba(27, 42, 107, 0.8);
     backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 8px;
@@ -147,9 +147,9 @@
 .accentLine {
     width: 4px;
     height: 24px;
-    background: #138808;
+    background: #1B2A6B;
     border-radius: 2px;
-    box-shadow: 0 0 10px rgba(19, 136, 8, 0.5);
+    box-shadow: 0 0 10px rgba(27, 42, 107, 0.5);
 }
 
 .sectionTitle {
@@ -157,7 +157,7 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 3px;
-    color: #138808;
+    color: #1B2A6B;
     margin: 0;
 }
 
@@ -188,8 +188,8 @@
 .roleTag {
     display: inline-flex;
     padding: var(--space-2) var(--space-5);
-    background: rgba(19, 136, 8, 0.1);
-    border: 1px solid rgba(19, 136, 8, 0.2);
+    background: rgba(27, 42, 107, 0.1);
+    border: 1px solid rgba(27, 42, 107, 0.2);
     border-radius: 100px;
     font-size: var(--text-sm);
     font-weight: 700;
@@ -206,7 +206,7 @@
 .quoteMark {
     font-size: 60px;
     font-family: serif;
-    color: #138808;
+    color: #1B2A6B;
     opacity: 0.15;
     position: absolute;
     top: -20px;

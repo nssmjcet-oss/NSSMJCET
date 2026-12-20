@@ -9,7 +9,6 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import { fetchWithCache } from '@/utils/client-cache';
 import { 
     Users, 
-    Sparkles, 
     Award, 
     Compass, 
     ArrowRight, 
@@ -298,7 +297,6 @@ export default function VolunteerPortal() {
                         >
                             <div className={styles.heroTopBadges}>
                                 <div className={styles.officialPill}>
-                                    <Sparkles size={13} style={{ color: '#FF9933' }} />
                                     <span>NATIONAL SERVICE SCHEME • MJCET</span>
                                 </div>
                                 <div className={styles.recruitmentStatusBadge}>
@@ -542,9 +540,9 @@ export default function VolunteerPortal() {
                                 As an NSS MJCET volunteer, you can step into the Secretariat of state and national platforms like <strong>MUNX NSS (Youth Diplomacy Summit)</strong> and the <strong>Youth Parliament (Youth Democratic Summit)</strong>.
                             </p>
                             <div className={styles.flagshipFeatures}>
-                                <div>✓ 80+ Delegations Hosted</div>
-                                <div>✓ Diplomatic Protocol Training</div>
-                                <div>✓ High-Level Institutional Governance</div>
+                                <div>— 80+ Delegations Hosted</div>
+                                <div>— Diplomatic Protocol Training</div>
+                                <div>— High-Level Institutional Governance</div>
                             </div>
                             <Link href="/events" className="marvelous-btn marvelous-btn-primary marvelous-btn-md">
                                 <span>Explore All Initiatives</span>

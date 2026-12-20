@@ -8,7 +8,7 @@
     overflow: hidden;
     background: url('/uploads/nss-bg.jpg') center/cover no-repeat;
     /* Fallback gradient matching tricolor palette */
-    background-color: #f7f3e9;
+    background-color: #F4F3EF;
     opacity: 1;
     transition: opacity 0.32s ease-out;
 }

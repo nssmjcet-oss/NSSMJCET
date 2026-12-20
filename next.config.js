@@ -1,5 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+    // Keep local recovery builds separate from the existing production preview.
+    distDir: process.env.NSS_RECOVERY_PREVIEW === '1' ? '.next-nss-preview' : '.next',
     reactStrictMode: true,
     compiler: {
         // Remove console.logs automatically in production builds

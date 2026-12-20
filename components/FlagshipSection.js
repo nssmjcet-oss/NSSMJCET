@@ -6,7 +6,8 @@ import styles from './FlagshipSection.module.css';
 import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, Sparkles, Calendar, MapPin } from 'lucide-react';
+import { ArrowRight, Calendar, MapPin } from 'lucide-react';
+import { displayText } from '@/utils/display-text';
 import { formatDate } from '@/utils/formatters';
 import InteractiveTypography from './InteractiveTypography';
 
@@ -59,7 +60,6 @@ export default function FlagshipSection({ flagships = [], allEvents = [], onSele
                 {/* Section Header */}
                 <div className={styles.sectionHeader}>
                     <div className={styles.badgeLabel}>
-                        <Sparkles size={13} />
                         <span>OUR FLAGSHIP INITIATIVES</span>
                     </div>
                     <h2 className={styles.mainHeading}>Signature Social Drives</h2>
@@ -151,7 +151,7 @@ export default function FlagshipSection({ flagships = [], allEvents = [], onSele
                             </div>
 
                             <p className={styles.featuredDesc}>
-                                {description}
+                                {displayText(description)}
                             </p>
 
                             {/* Action Buttons */}

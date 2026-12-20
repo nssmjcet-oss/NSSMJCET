@@ -1,0 +1,181 @@
+.chapter {
+    position: relative;
+    width: 100%;
+    border-bottom: 1px solid var(--line-subtle);
+}
+
+.chapterLight {
+    background: var(--surface-paper, #F4F3EF);
+    color: #0D0D0D;
+}
+
+.chapterDark {
+    background: #080808;
+    color: #F4F3EF;
+    border-bottom-color: rgba(244, 243, 239, 0.14);
+}
+
+/* Pinned scroll track driving converge → hold → scatter cleanly */
+.scrollTrack {
+    position: relative;
+    width: 100%;
+    height: 220vh;
+}
+
+.stickyStage {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 76px clamp(16px, 4vw, 48px) 32px;
+}
+
+.metaBar {
+    position: absolute;
+    top: 80px;
+    left: clamp(16px, 4vw, 48px);
+    right: clamp(16px, 4vw, 48px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.64;
+    z-index: 20;
+    pointer-events: none;
+}
+
+.headingLayer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    z-index: 1;
+    padding: 0 20px;
+    text-align: center;
+}
+
+.portfolioTitle {
+    margin: 0;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 9.2vw, 8.2rem);
+    line-height: 0.88;
+    letter-spacing: -0.05em;
+    text-transform: uppercase;
+}
+
+.chapterLight .portfolioTitle {
+    color: #0D0D0D !important;
+}
+
+.chapterDark .portfolioTitle {
+    color: #F4F3EF !important;
+}
+
+/* REAL CSS Grid inside pinned stage — mathematically IMPOSSIBLE for cards to overlap at rest! */
+.gridWrap {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+    display: grid;
+    justify-content: center;
+    align-items: center;
+    column-gap: clamp(20px, 3vw, 40px);
+    row-gap: clamp(18px, 2.5vw, 30px);
+}
+
+.cols1 {
+    grid-template-columns: minmax(0, 235px);
+}
+
+.cols2 {
+    grid-template-columns: repeat(2, minmax(0, 225px));
+}
+
+.cols3 {
+    grid-template-columns: repeat(3, minmax(0, 215px));
+}
+
+.cols4 {
+    grid-template-columns: repeat(4, minmax(0, 195px));
+}
+
+.cardWrap {
+    width: 100%;
+    will-change: transform, opacity;
+}
+
+/* Subtle Clear Street offset on center column (safe at compact height!) */
+.staggerDown {
+    margin-top: 22px;
+}
+
+.progressTrack {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(200px, 48vw);
+    height: 2px;
+    background: rgba(128, 128, 128, 0.24);
+    z-index: 20;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.progressFill {
+    width: 100%;
+    height: 100%;
+    transform-origin: left center;
+}
+
+.chapterLight .progressFill {
+    background: #0D0D0D;
+}
+
+.chapterDark .progressFill {
+    background: #F4F3EF;
+}
+
+@media (max-width: 960px) {
+    .cols4 {
+        grid-template-columns: repeat(3, minmax(0, 185px));
+    }
+    .cols3 {
+        grid-template-columns: repeat(3, minmax(0, 185px));
+    }
+}
+
+@media (max-width: 680px) {
+    .scrollTrack {
+        height: 195vh;
+    }
+    .cols3,
+    .cols4 {
+        grid-template-columns: repeat(2, minmax(0, 155px));
+        column-gap: 14px;
+        row-gap: 14px;
+    }
+    .cols2 {
+        grid-template-columns: repeat(2, minmax(0, 155px));
+    }
+    .cols1 {
+        grid-template-columns: minmax(0, 210px);
+    }
+    .staggerDown {
+        margin-top: 0;
+    }
+}

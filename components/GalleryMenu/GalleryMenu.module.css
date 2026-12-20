@@ -29,17 +29,16 @@
 }
 
 .topLogoText {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--color-navy-primary, #17233D);
-    letter-spacing: 0.03em;
-    background: rgba(250, 248, 245, 0.82);
-    padding: 6px 14px;
-    border-radius: 8px;
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba(220, 211, 194, 0.6);
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #F4F3EF;
+    letter-spacing: 0.16em;
+    background: rgba(12, 12, 12, 0.78);
+    padding: 7px 14px;
+    border-radius: 2px;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(244, 243, 239, 0.22);
 }
 
 @media (max-width: 768px) {
@@ -65,26 +64,31 @@
     position: fixed;
     top: max(24px, env(safe-area-inset-top, 24px));
     right: max(24px, env(safe-area-inset-right, 24px));
-    width: 52px;
-    height: 52px;
-    border-radius: 50%;
-    background: var(--color-navy-primary, #17233D);
-    color: #FFFFFF;
-    border: 1.5px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 6px 20px rgba(23, 35, 61, 0.28), 0 2px 6px rgba(0, 0, 0, 0.12);
+    width: 48px;
+    height: 48px;
+    border-radius: 2px;
+    background: rgba(12, 12, 12, 0.86);
+    color: #F4F3EF;
+    border: 1px solid rgba(244, 243, 239, 0.28);
+    backdrop-filter: blur(8px);
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     z-index: 900;
-    transition: transform 0.22s ease, background-color 0.22s ease, box-shadow 0.22s ease;
+    transition: transform 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
     outline: none;
 }
 
 .floatingMenuBtn:hover {
-    background: #0E1626;
-    transform: scale(1.08);
-    box-shadow: 0 8px 24px rgba(23, 35, 61, 0.38);
+    background: #F4F3EF;
+    color: #050505;
+    border-color: #F4F3EF;
+    transform: scale(1.05);
+}
+
+.floatingMenuBtn:hover .hamburgerLine {
+    background: #050505;
 }
 
 .floatingMenuBtn:focus-visible {
@@ -170,9 +174,10 @@
     width: min(380px, 86vw);
     height: 100%;
     height: 100dvh;
-    background: #FAF8F5;
-    border-left: 1px solid rgba(220, 211, 194, 0.8);
-    box-shadow: -8px 0 32px rgba(17, 26, 47, 0.22);
+    background: #0A0A0A;
+    color: #F4F3EF;
+    border-left: 1px solid rgba(244, 243, 239, 0.14);
+    box-shadow: -12px 0 42px rgba(0, 0, 0, 0.65);
     display: flex;
     flex-direction: column;
     padding: clamp(24px, 4vh, 36px) clamp(20px, 4vw, 32px);
@@ -210,39 +215,40 @@
 }
 
 .panelLogoTitle {
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-display);
     font-size: 1.15rem;
     font-weight: 700;
-    color: var(--color-navy-primary, #17233D);
+    color: #F4F3EF;
     line-height: 1.1;
 }
 
 .panelLogoSubtitle {
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    color: var(--color-accent-gold, #C69A43);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: rgba(244, 243, 239, 0.56);
     text-transform: uppercase;
 }
 
 .panelCloseBtn {
     width: 36px;
     height: 36px;
-    border-radius: 50%;
+    border-radius: 2px;
     background: transparent;
-    border: 1px solid rgba(23, 35, 61, 0.15);
-    color: var(--color-navy-primary, #17233D);
+    border: 1px solid rgba(244, 243, 239, 0.28);
+    color: #F4F3EF;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 18px;
+    font-size: 16px;
     cursor: pointer;
     transition: all 0.2s ease;
 }
 
 .panelCloseBtn:hover {
-    background: var(--color-navy-primary, #17233D);
-    color: #FFFFFF;
+    background: #F4F3EF;
+    color: #050505;
 }
 
 /* Nav Links List */
@@ -263,11 +269,14 @@
 .navLink {
     width: 100%;
     padding: 10px 14px;
-    font-size: 0.98rem;
-    font-weight: 600;
-    color: var(--color-navy-primary, #17233D);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(244, 243, 239, 0.74);
     text-decoration: none;
-    border-radius: 8px;
+    border-radius: 2px;
     transition: all 0.18s ease;
     display: flex;
     align-items: center;
@@ -275,28 +284,27 @@
 }
 
 .navLink:hover {
-    background: rgba(23, 35, 61, 0.05);
-    color: var(--color-accent-gold, #C69A43);
+    background: rgba(244, 243, 239, 0.08);
+    color: #FFFFFF;
     transform: translateX(4px);
 }
 
 .navLinkActive {
-    background: var(--color-navy-primary, #17233D) !important;
-    color: #FFFFFF !important;
-    box-shadow: 0 4px 12px rgba(23, 35, 61, 0.15);
+    background: #F4F3EF !important;
+    color: #050505 !important;
 }
 
 .activeDot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--color-accent-gold, #C69A43);
+    background: #050505;
 }
 
 /* Panel Footer with Language Toggle & Join Us */
 .panelFooter {
     padding-top: 20px;
-    border-top: 1px solid rgba(220, 211, 194, 0.6);
+    border-top: 1px solid rgba(244, 243, 239, 0.14);
     display: flex;
     flex-direction: column;
     gap: 16px;
@@ -307,29 +315,29 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-size: 0.88rem;
-    font-weight: 600;
-    color: var(--color-navy-primary, #17233D);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    color: rgba(244, 243, 239, 0.7);
 }
 
 .joinUsBtn {
     width: 100%;
     padding: 12px 20px;
-    background: var(--color-accent-gold, #C69A43);
-    color: #FFFFFF;
-    border-radius: 9999px;
-    font-size: 0.95rem;
-    font-weight: 700;
-    letter-spacing: 0.04em;
+    background: #F4F3EF;
+    color: #050505;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     text-align: center;
     text-decoration: none;
     transition: all 0.22s ease;
-    box-shadow: 0 4px 14px rgba(198, 154, 67, 0.25);
     display: block;
 }
 
 .joinUsBtn:hover {
-    background: #B38632;
+    background: #FFFFFF;
     transform: translateY(-2px);
-    box-shadow: 0 6px 18px rgba(198, 154, 67, 0.35);
 }

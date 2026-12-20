@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import styles from './unit.module.css';
 import FacultyAdvisor from '@/components/FacultyAdvisor';
-import { Users, Calendar, Clock, Mail, Phone, MapPin, Star } from 'lucide-react';
+import { Users, Calendar, Clock, Mail, Phone, MapPin } from 'lucide-react';
 import { fetchWithCache } from '@/utils/client-cache';
 
 const focusAreas = [
@@ -99,7 +99,6 @@ export default function UnitPage() {
                         <div className={styles.focusList}>
                             {focusAreas.map((area, index) => (
                                 <div key={index} className={styles.focusBox}>
-                                    <Star size={18} className={styles.focusIcon} />
                                     <span>{area}</span>
                                 </div>
                             ))}

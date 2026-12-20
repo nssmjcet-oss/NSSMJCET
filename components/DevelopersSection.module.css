@@ -58,7 +58,7 @@
 }
 
 .cardInner {
-    background: #FFFCF5;
+    background: #FAF9F6;
     border: 1px solid #DCD3C2;
     border-radius: 8px;
     padding: var(--space-10) var(--space-8);
@@ -71,14 +71,14 @@
     position: relative;
     overflow: hidden;
     z-index: 1;
-    box-shadow: 0 4px 20px rgba(23, 35, 61, 0.05);
+    box-shadow: 0 4px 20px rgba(13, 13, 13, 0.05);
     min-height: 400px;
 }
 
 .devCard:hover .cardInner {
     transform: translateY(-6px) !important;
-    border-color: #C69A43;
-    box-shadow: 0 16px 40px rgba(23, 35, 61, 0.1);
+    border-color: #0D0D0D;
+    box-shadow: 0 16px 40px rgba(13, 13, 13, 0.1);
 }
 
 .spotlight {
@@ -102,8 +102,8 @@
     position: relative;
     z-index: 3;
     padding: 3px;
-    background: linear-gradient(135deg, #17233D 0%, #C69A43 100%);
-    box-shadow: 0 4px 16px rgba(23, 35, 61, 0.12);
+    background: linear-gradient(135deg, #0D0D0D 0%, #0D0D0D 100%);
+    box-shadow: 0 4px 16px rgba(13, 13, 13, 0.12);
 }
 
 .devPhoto {
@@ -111,7 +111,7 @@
     height: 100%;
     object-fit: cover;
     border-radius: 50%;
-    border: 3px solid #FFFCF5;
+    border: 3px solid #FAF9F6;
     pointer-events: none;
     -webkit-tap-highlight-color: transparent;
     transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
@@ -124,15 +124,15 @@
 .photoPlaceholder {
     width: 100%;
     height: 100%;
-    background: #17233D;
+    background: #0D0D0D;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 2.2rem;
     font-weight: 700;
-    color: #FFFCF5;
-    border: 3px solid #FFFCF5;
+    color: #FAF9F6;
+    border: 3px solid #FAF9F6;
 }
 
 .content {
@@ -144,7 +144,7 @@
     font-family: var(--font-heading, 'Lora', serif);
     font-size: var(--text-2xl);
     font-weight: 700;
-    color: #17233D;
+    color: #0D0D0D;
     margin-bottom: var(--space-2);
     letter-spacing: -0.3px;
 }
@@ -152,7 +152,7 @@
 .role {
     font-size: var(--text-sm);
     font-weight: 600;
-    color: #C69A43;
+    color: #0D0D0D;
     text-transform: uppercase;
     letter-spacing: 1.5px;
     margin-bottom: var(--space-6);

@@ -14,7 +14,7 @@
     font-family: var(--font-heading, 'Lora', serif);
     font-size: clamp(2.4rem, 4.5vw, 3.6rem);
     font-weight: 700;
-    color: var(--color-navy-primary, #17233D);
+    color: var(--color-navy-primary, #0D0D0D);
     letter-spacing: -0.02em;
     margin: 0;
 }
@@ -33,7 +33,7 @@
     border-radius: 6px;
     overflow: hidden;
     border: 1px solid var(--color-border-subtle, #DCD3C2);
-    box-shadow: 0 4px 16px rgba(23, 35, 61, 0.04);
+    box-shadow: 0 4px 16px rgba(13, 13, 13, 0.04);
     background: #E8E1D3;
 }
 
@@ -65,7 +65,7 @@
 .overlay {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, rgba(23, 35, 61, 0) 40%, rgba(23, 35, 61, 0.85) 100%);
+    background: linear-gradient(180deg, rgba(13, 13, 13, 0) 40%, rgba(13, 13, 13, 0.85) 100%);
     opacity: 0;
     display: flex;
     flex-direction: column;
@@ -83,7 +83,7 @@
     font-weight: 700;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: var(--color-accent-gold, #C69A43);
+    color: var(--color-accent-gold, #0D0D0D);
     margin-bottom: 4px;
 }
 
@@ -107,10 +107,10 @@
     align-items: center;
     gap: 8px;
     padding: 10px 24px;
-    border: 1px solid var(--color-navy-primary, #17233D);
+    border: 1px solid var(--color-navy-primary, #0D0D0D);
     border-radius: 9999px;
     background: transparent;
-    color: var(--color-navy-primary, #17233D);
+    color: var(--color-navy-primary, #0D0D0D);
     font-size: 0.78rem;
     font-weight: 700;
     letter-spacing: 2px;
@@ -120,10 +120,10 @@
 }
 
 .viewAllBtn:hover {
-    background: var(--color-navy-primary, #17233D);
+    background: var(--color-navy-primary, #0D0D0D);
     color: #FFFFFF;
     transform: translateY(-2px);
-    box-shadow: 0 4px 16px rgba(23, 35, 61, 0.15);
+    box-shadow: 0 4px 16px rgba(13, 13, 13, 0.15);
 }
 
 /* Responsive */

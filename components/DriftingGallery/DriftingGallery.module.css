@@ -12,6 +12,7 @@
     overflow: hidden;
     user-select: none;
     z-index: 1;
+    background: #050505;
 }
 
 /* Field Container fills entire screen */
@@ -24,14 +25,14 @@
     touch-action: pan-y;
 }
 
-/* Edge Fades: Soft gradient at top and bottom of screen (reduced to 24px) */
+/* Edge Fades: Subtle dark obsidian vignette at top and bottom */
 .topEdgeGradient {
     position: absolute;
     top: 0;
     left: 0;
     right: 0;
-    height: 24px;
-    background: linear-gradient(to bottom, rgba(250, 248, 245, 0.85) 0%, rgba(250, 248, 245, 0) 100%);
+    height: 60px;
+    background: linear-gradient(to bottom, rgba(5, 5, 5, 0.92) 0%, rgba(5, 5, 5, 0) 100%);
     pointer-events: none;
     z-index: 2;
 }
@@ -41,8 +42,8 @@
     bottom: 0;
     left: 0;
     right: 0;
-    height: 24px;
-    background: linear-gradient(to top, rgba(250, 248, 245, 0.85) 0%, rgba(250, 248, 245, 0) 100%);
+    height: 60px;
+    background: linear-gradient(to top, rgba(5, 5, 5, 0.92) 0%, rgba(5, 5, 5, 0) 100%);
     pointer-events: none;
     z-index: 2;
 }
@@ -58,18 +59,18 @@
     z-index: 1;
 }
 
-/* ─────── Small Drifting Polaroid Card (Scaled for 90px - 170px) ─────── */
+/* ─────── Drifting Photo Card (Cinematic Dark Frame) ─────── */
 .driftCard {
     position: absolute;
     top: 0;
     left: 0;
-    padding: 5px;
-    background: #FFFFFF;
-    border-radius: 8px;
+    padding: 3px;
+    background: #141414;
+    border-radius: 3px;
     box-shadow:
-        0 6px 22px rgba(23, 35, 61, 0.14),
-        0 2px 6px rgba(0, 0, 0, 0.06);
-    border: 1px solid rgba(220, 211, 194, 0.65);
+        0 14px 34px rgba(0, 0, 0, 0.65),
+        0 2px 8px rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(244, 243, 239, 0.16);
     pointer-events: auto;
     cursor: grab;
     user-select: none;
@@ -83,14 +84,14 @@
     cursor: grabbing !important;
     z-index: 1000 !important;
     box-shadow:
-        0 18px 45px rgba(23, 35, 61, 0.32),
-        0 6px 16px rgba(0, 0, 0, 0.15) !important;
-    border-color: rgba(198, 154, 67, 0.85) !important;
+        0 26px 60px rgba(0, 0, 0, 0.85),
+        0 8px 20px rgba(0, 0, 0, 0.6) !important;
+    border-color: rgba(244, 243, 239, 0.85) !important;
     will-change: transform;
 }
 
 .driftCard:focus-visible {
-    box-shadow: 0 0 0 3px #C69A43, 0 8px 26px rgba(23, 35, 61, 0.24);
+    box-shadow: 0 0 0 2px #F4F3EF, 0 12px 32px rgba(0, 0, 0, 0.7);
     z-index: 10;
 }
 
@@ -99,8 +100,8 @@
     width: 100%;
     height: 100%;
     overflow: hidden;
-    border-radius: 5px;
-    background: #EFECE6;
+    border-radius: 2px;
+    background: #0D0D0D;
 }
 
 .cardImg {
@@ -157,14 +158,14 @@
 .enlargedCard {
     position: relative;
     width: min(65vh, 90vw);
-    max-width: 480px;
+    max-width: 520px;
     padding: 10px 10px 16px 10px;
-    background: #FFFFFF;
-    border-radius: 10px;
+    background: #0D0D0D;
+    border-radius: 4px;
     box-shadow:
-        0 24px 56px rgba(17, 26, 47, 0.32),
-        0 6px 16px rgba(0, 0, 0, 0.12);
-    border: 1px solid rgba(220, 211, 194, 0.75);
+        0 28px 72px rgba(0, 0, 0, 0.85),
+        0 8px 24px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(244, 243, 239, 0.2);
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -175,9 +176,9 @@
     width: 100%;
     aspect-ratio: 1 / 1;
     max-height: 65vh;
-    border-radius: 6px;
+    border-radius: 2px;
     overflow: hidden;
-    background: #EFECE6;
+    background: #050505;
 }
 
 .enlargedImg {
@@ -197,30 +198,28 @@
     align-items: center;
     gap: 6px;
     padding: 5px 14px;
-    background: rgba(23, 35, 61, 0.06);
-    border: 1.5px dashed var(--color-navy-primary, #17233D);
-    border-radius: 9999px;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    color: var(--color-navy-primary, #17233D);
+    background: rgba(244, 243, 239, 0.08);
+    border: 1px solid rgba(244, 243, 239, 0.25);
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    color: #F4F3EF;
     text-transform: uppercase;
-    transform: rotate(-3deg);
-    animation: inkStamp 0.38s cubic-bezier(0.18, 0.89, 0.32, 1.28) 0.12s both;
+    animation: inkStamp 0.35s cubic-bezier(0.16, 1, 0.3, 1) 0.08s both;
 }
 
 @keyframes inkStamp {
-    0%   { opacity: 0; transform: scale(1.3)  rotate(-8deg); }
-    70%  { opacity: 1; transform: scale(0.97) rotate(-3deg); }
-    100% { opacity: 1; transform: scale(1)    rotate(-3deg); }
+    0%   { opacity: 0; transform: scale(1.12); }
+    100% { opacity: 1; transform: scale(1); }
 }
 
 .stampDot {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--color-accent-gold, #C69A43);
+    background: #C41E22;
     display: inline-block;
     flex-shrink: 0;
 }
@@ -230,25 +229,25 @@
     position: fixed;
     top: 20px;
     right: 22px;
-    width: 38px;
-    height: 38px;
-    border-radius: 50%;
-    background: rgba(23, 35, 61, 0.92);
-    color: #FFFFFF;
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+    width: 40px;
+    height: 40px;
+    border-radius: 2px;
+    background: rgba(12, 12, 12, 0.9);
+    color: #F4F3EF;
+    border: 1px solid rgba(244, 243, 239, 0.3);
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 16px;
     cursor: pointer;
     z-index: 10000;
-    transition: background 0.2s ease, transform 0.2s ease;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
 .closeButton:hover {
-    background: #C69A43;
-    transform: scale(1.1);
+    background: #F4F3EF;
+    color: #050505;
+    transform: scale(1.06);
 }
 
 /* Navigation buttons at far edges of viewport */
@@ -258,11 +257,10 @@
     transform: translateY(-50%);
     width: 46px;
     height: 46px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.96);
-    color: #17233D;
-    border: 1px solid rgba(220, 211, 194, 0.7);
-    box-shadow: 0 4px 18px rgba(23, 35, 61, 0.16);
+    border-radius: 2px;
+    background: rgba(12, 12, 12, 0.88);
+    color: #F4F3EF;
+    border: 1px solid rgba(244, 243, 239, 0.28);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -274,10 +272,10 @@
 }
 
 .navButton:hover {
-    background: #17233D;
-    color: #FFFFFF;
-    border-color: #17233D;
-    transform: translateY(-50%) scale(1.1);
+    background: #F4F3EF;
+    color: #050505;
+    border-color: #F4F3EF;
+    transform: translateY(-50%) scale(1.06);
 }
 
 .navPrev { left: 14px; }
@@ -317,25 +315,25 @@
 }
 
 .heroTitle {
-    font-family: 'Playfair Display', 'Lora', Georgia, serif;
+    font-family: var(--font-display);
     font-size: clamp(2.4rem, 5vw, 3.8rem);
-    font-weight: 700;
-    color: var(--color-navy-primary, #17233D);
+    font-weight: 600;
+    color: #F4F3EF;
     margin: 0.25rem 0 0.85rem;
-    letter-spacing: -0.02em;
-    line-height: 1.15;
+    letter-spacing: -0.03em;
+    line-height: 1.08;
     pointer-events: auto;
 }
 
 .heroTitle em {
     font-style: italic;
     font-weight: 400;
-    font-family: 'Playfair Display', Georgia, serif;
+    font-family: var(--font-serif);
 }
 
 .heroSubtitle {
-    font-size: 1rem;
-    color: var(--color-text-secondary, #5F625F);
+    font-size: 0.95rem;
+    color: rgba(244, 243, 239, 0.68);
     max-width: 620px;
     margin: 0 0 1.5rem;
     line-height: 1.6;
@@ -391,20 +389,21 @@
     bottom: clamp(24px, 5vh, 48px);
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(255, 255, 255, 0.88);
+    background: rgba(12, 12, 12, 0.88);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(220, 211, 194, 0.8);
-    border-radius: 9999px;
-    padding: 8px 18px;
+    border: 1px solid rgba(244, 243, 239, 0.24);
+    border-radius: 2px;
+    padding: 8px 16px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    color: var(--color-navy-primary, #17233D);
-    font-size: 0.82rem;
-    font-weight: 600;
-    letter-spacing: 0.02em;
-    box-shadow: 0 8px 24px rgba(23, 35, 61, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04);
+    color: #F4F3EF;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
     pointer-events: none;
     z-index: 850;
     opacity: 0;
@@ -424,8 +423,8 @@
 }
 
 .dragHintIcon {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
     opacity: 0.85;
-    color: var(--color-accent-gold, #C69A43);
+    color: #F4F3EF;
 }

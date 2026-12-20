@@ -24,7 +24,7 @@
 
 [data-theme='light'] .facultyCard {
     background: rgba(255, 255, 255, 0.82);
-    border: 1px solid rgba(255, 153, 51, 0.15);
+    border: 1px solid rgba(13, 13, 13, 0.15);
     box-shadow:
         0 10px 30px -5px rgba(0, 0, 0, 0.05),
         0 20px 60px -15px rgba(0, 0, 0, 0.1);
@@ -33,7 +33,7 @@
 .facultyCard:hover {
     box-shadow:
         0 30px 100px -20px rgba(0, 0, 0, 0.5),
-        0 0 40px -10px rgba(255, 153, 51, 0.2);
+        0 0 40px -10px rgba(13, 13, 13, 0.2);
 }
 
 .cardInner {
@@ -101,7 +101,7 @@
     position: absolute;
     inset: -2px;
     border-radius: 22px;
-    background: linear-gradient(135deg, rgba(255, 153, 51, 0.4), transparent 60%);
+    background: linear-gradient(135deg, rgba(13, 13, 13, 0.4), transparent 60%);
     z-index: -1;
     opacity: 0;
     transition: opacity 0.4s ease;
@@ -116,7 +116,7 @@
     top: 15px;
     right: 15px;
     padding: 6px 12px;
-    background: rgba(255, 153, 51, 0.9);
+    background: rgba(13, 13, 13, 0.9);
     backdrop-filter: blur(8px);
     border: 1px solid rgba(255, 255, 255, 0.2);
     border-radius: 8px;
@@ -149,16 +149,16 @@
     font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 2px;
-    color: #FF9933;
+    color: #0D0D0D;
     margin: 0;
     padding-bottom: 4px;
 }
 
 .saffronUnderline {
     height: 3px;
-    background: #FF9933;
+    background: #0D0D0D;
     border-radius: 2px;
-    box-shadow: 0 0 10px rgba(255, 153, 51, 0.4);
+    box-shadow: 0 0 10px rgba(13, 13, 13, 0.4);
 }
 
 .advisorInfo {
@@ -189,8 +189,8 @@
 .roleTag {
     display: inline-flex;
     padding: var(--space-2) var(--space-5);
-    background: rgba(255, 153, 51, 0.1);
-    border: 1px solid rgba(255, 153, 51, 0.2);
+    background: rgba(13, 13, 13, 0.1);
+    border: 1px solid rgba(13, 13, 13, 0.2);
     border-radius: 100px;
     font-size: var(--text-sm);
     font-weight: 700;
@@ -207,7 +207,7 @@
 .quoteMark {
     font-size: 60px;
     font-family: serif;
-    color: #FF9933;
+    color: #0D0D0D;
     opacity: 0.15;
     position: absolute;
     top: -20px;

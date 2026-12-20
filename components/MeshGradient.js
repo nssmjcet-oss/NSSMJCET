@@ -1,15 +1,29 @@
 'use client';
 
 import { memo } from 'react';
-import styles from './MeshGradient.module.css';
+import { usePathname } from 'next/navigation';
 
-// Lightweight ambient layer — the actual background image is on <html> in globals.css
+/**
+ * Editorial Paper Grain — replaces legacy neon blobs.
+ * Subtle monochrome texture on light pages; hidden on /gallery (pure obsidian).
+ */
 const MeshGradient = memo(function MeshGradient() {
+    const pathname = usePathname();
+    if (pathname === '/gallery') return null;
+
     return (
-        <div className={styles.meshContainer}>
-            <div className={`${styles.blob} ${styles.blob1}`} />
-            <div className={`${styles.blob} ${styles.blob2}`} />
-        </div>
+        <div
+            aria-hidden="true"
+            style={{
+                position: 'fixed',
+                inset: 0,
+                pointerEvents: 'none',
+                zIndex: 0,
+                opacity: 0.35,
+                backgroundImage: 'var(--marvel-noise)',
+                backgroundRepeat: 'repeat',
+            }}
+        />
     );
 });
 

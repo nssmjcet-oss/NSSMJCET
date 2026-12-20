@@ -22,10 +22,10 @@
     align-items: center;
     gap: 8px;
     padding: 6px 18px;
-    background: rgba(198, 154, 67, 0.1);
-    border: 1px solid rgba(198, 154, 67, 0.3);
+    background: rgba(13, 13, 13, 0.1);
+    border: 1px solid rgba(13, 13, 13, 0.3);
     border-radius: 9999px;
-    color: #C69A43;
+    color: #0D0D0D;
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
@@ -37,7 +37,7 @@
     font-family: var(--font-heading, 'Lora', serif);
     font-size: clamp(2.2rem, 4.5vw, 3.4rem);
     font-weight: 700;
-    color: #17233D;
+    color: #0D0D0D;
     letter-spacing: -0.5px;
     line-height: 1.15;
     margin: 0 0 12px 0;
@@ -66,17 +66,17 @@
     position: relative;
     border-radius: 20px;
     overflow: hidden;
-    box-shadow: 0 12px 36px rgba(23, 35, 61, 0.08);
+    box-shadow: 0 12px 36px rgba(13, 13, 13, 0.08);
     border: 1px solid #DCD3C2;
-    background: #FFFCF5;
+    background: #FAF9F6;
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease, border-color 0.4s ease;
     cursor: pointer;
 }
 
 .leaderCard:hover {
     transform: translateY(-8px);
-    box-shadow: 0 24px 56px rgba(23, 35, 61, 0.16);
-    border-color: #C69A43;
+    box-shadow: 0 24px 56px rgba(13, 13, 13, 0.16);
+    border-color: #0D0D0D;
 }
 
 /* Portrait Canvas (aspect ratio matching team cards) */
@@ -116,7 +116,7 @@
 .cardBaseGradient {
     position: absolute;
     inset: 0;
-    background: linear-gradient(180deg, transparent 40%, rgba(23, 35, 61, 0.7) 75%, rgba(23, 35, 61, 0.95) 100%);
+    background: linear-gradient(180deg, transparent 40%, rgba(13, 13, 13, 0.7) 75%, rgba(13, 13, 13, 0.95) 100%);
     pointer-events: none;
     z-index: 1;
 }
@@ -140,13 +140,13 @@
 }
 
 .badgeGold {
-    background: rgba(23, 35, 61, 0.85);
+    background: rgba(13, 13, 13, 0.85);
     color: #FFFFFF;
-    border: 1px solid rgba(198, 154, 67, 0.5);
+    border: 1px solid rgba(13, 13, 13, 0.5);
 }
 
 .badgeGreen {
-    background: rgba(23, 35, 61, 0.85);
+    background: rgba(13, 13, 13, 0.85);
     color: #FFFFFF;
     border: 1px solid rgba(34, 197, 94, 0.5);
 }
@@ -158,7 +158,7 @@
 }
 
 .badgeGold .roleDot {
-    background: #C69A43;
+    background: #0D0D0D;
 }
 
 .badgeGreen .roleDot {
@@ -223,7 +223,7 @@
 .quoteOverlay {
     position: absolute;
     inset: 0;
-    background: rgba(23, 35, 61, 0.94);
+    background: rgba(13, 13, 13, 0.94);
     backdrop-filter: blur(8px);
     z-index: 4;
     display: flex;
@@ -248,8 +248,8 @@
     width: 52px;
     height: 52px;
     border-radius: 50%;
-    background: rgba(198, 154, 67, 0.15);
-    border: 1px solid rgba(198, 154, 67, 0.35);
+    background: rgba(13, 13, 13, 0.15);
+    border: 1px solid rgba(13, 13, 13, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -257,7 +257,7 @@
 }
 
 .quoteIcon {
-    color: #C69A43;
+    color: #0D0D0D;
 }
 
 .quoteMessage {
@@ -273,7 +273,7 @@
 .quoteDivider {
     width: 44px;
     height: 2px;
-    background: #C69A43;
+    background: #0D0D0D;
     border-radius: 2px;
     margin-bottom: 14px;
 }
@@ -295,7 +295,7 @@
     font-weight: 700;
     letter-spacing: 1.5px;
     text-transform: uppercase;
-    color: #C69A43;
+    color: #0D0D0D;
 }
 
 /* === RESPONSIVE === */

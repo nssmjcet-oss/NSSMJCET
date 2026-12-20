@@ -1,5 +1,4 @@
 import { toMediaUrl } from '@/lib/media-url';
-import { Suspense } from 'react';
 import connectToDatabase from '@/lib/mongodb';
 import { Event } from '@/lib/models';
 import EventsClient from './EventsClient';
@@ -114,9 +113,7 @@ export default async function EventsPage() {
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(eventSchema) }}
             />
-            <Suspense fallback={<div style={{ minHeight: '60vh', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', opacity: 0.5 }}>Loading events...</div>}>
-                <EventsClient events={events} />
-            </Suspense>
+            <EventsClient events={events} />
         </>
     );
 }

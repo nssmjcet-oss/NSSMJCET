@@ -3,7 +3,7 @@
     padding-top: clamp(100px, 12vw, 140px);
     padding-bottom: clamp(60px, 8vw, 100px);
     background-color: transparent;
-    color: var(--color-navy-primary, #17233D);
+    color: var(--color-navy-primary, #0D0D0D);
     position: relative;
 }
 
@@ -19,7 +19,7 @@
     font-size: clamp(2.4rem, 5vw, 3.8rem);
     font-weight: 700;
     margin-bottom: 0.5rem;
-    color: var(--color-navy-primary, #17233D);
+    color: var(--color-navy-primary, #0D0D0D);
     letter-spacing: -0.02em;
 }
 
@@ -34,7 +34,7 @@
 .noAnnouncements {
     padding: clamp(40px, 6vw, 80px) 20px;
     text-align: center;
-    background: var(--color-ivory-card, #FFFCF5);
+    background: var(--color-ivory-card, #FAF9F6);
     border: 1px solid var(--color-border-subtle, #DCD3C2);
     border-radius: 8px;
     color: var(--color-navy-secondary, #5F625F);
@@ -53,13 +53,13 @@
 }
 
 .announcementBox {
-    background: var(--color-ivory-card, #FFFCF5);
+    background: var(--color-ivory-card, #FAF9F6);
     border: 1px solid var(--color-border-subtle, #DCD3C2);
     border-radius: 6px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    box-shadow: 0 4px 20px rgba(23, 35, 61, 0.04);
+    box-shadow: 0 4px 20px rgba(13, 13, 13, 0.04);
     transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
     position: relative;
     cursor: pointer;
@@ -67,8 +67,8 @@
 
 .announcementBox:hover {
     transform: translateY(-5px);
-    border-color: var(--color-accent-gold, #C69A43);
-    box-shadow: 0 12px 32px rgba(23, 35, 61, 0.08);
+    border-color: var(--color-accent-gold, #0D0D0D);
+    box-shadow: 0 12px 32px rgba(13, 13, 13, 0.08);
 }
 
 .announcementImage {
@@ -108,7 +108,7 @@
 }
 
 .announcementHeader h3 {
-    color: var(--color-navy-primary, #17233D);
+    color: var(--color-navy-primary, #0D0D0D);
     margin: 0;
     flex: 1;
     font-family: var(--font-heading, 'Lora', serif);
@@ -187,14 +187,14 @@
     margin-top: 14px;
     font-size: 0.8rem;
     font-weight: 700;
-    color: var(--color-navy-primary, #17233D);
+    color: var(--color-navy-primary, #0D0D0D);
     text-transform: uppercase;
     letter-spacing: 0.08em;
     transition: color 0.2s ease, transform 0.2s ease;
 }
 
 .announcementBox:hover .readMorePrompt {
-    color: var(--color-accent-gold, #C69A43);
+    color: var(--color-accent-gold, #0D0D0D);
     transform: translateX(3px);
 }
 
@@ -215,14 +215,14 @@
 
 .modalContent {
     position: relative;
-    background: var(--color-ivory-card, #FFFCF5);
+    background: var(--color-ivory-card, #FAF9F6);
     border: 1px solid var(--color-border-subtle, #DCD3C2);
     border-radius: 16px;
     max-width: 780px;
     width: 100%;
     max-height: 90vh;
     overflow-y: auto;
-    box-shadow: 0 25px 60px -15px rgba(23, 35, 61, 0.35);
+    box-shadow: 0 25px 60px -15px rgba(13, 13, 13, 0.35);
     display: flex;
     flex-direction: column;
 }
@@ -251,7 +251,7 @@
 }
 
 .modalCloseBtn:hover {
-    background: var(--color-navy-primary, #17233D);
+    background: var(--color-navy-primary, #0D0D0D);
     transform: scale(1.08);
 }
 
@@ -310,7 +310,7 @@
 }
 
 .modalImageZoomBtn:hover {
-    background: var(--color-navy-primary, #17233D);
+    background: var(--color-navy-primary, #0D0D0D);
     border-color: rgba(255, 255, 255, 0.5);
     transform: translateY(-2px);
     color: #ffffff;
@@ -352,7 +352,7 @@
     font-family: var(--font-heading, 'Lora', serif);
     font-size: clamp(1.4rem, 3.2vw, 2rem);
     font-weight: 700;
-    color: var(--color-navy-primary, #17233D);
+    color: var(--color-navy-primary, #0D0D0D);
     margin: 0 0 16px 0;
     line-height: 1.25;
     letter-spacing: -0.02em;

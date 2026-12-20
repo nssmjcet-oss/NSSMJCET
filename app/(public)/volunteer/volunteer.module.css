@@ -17,13 +17,13 @@
     align-items: center;
     gap: 8px;
     padding: 5px 14px;
-    background: rgba(19, 136, 8, 0.08);
-    border: 1px solid rgba(19, 136, 8, 0.25);
+    background: rgba(27, 42, 107, 0.08);
+    border: 1px solid rgba(27, 42, 107, 0.25);
     border-radius: 9999px;
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    color: #138808;
+    color: #1B2A6B;
     text-transform: uppercase;
 }
 
@@ -31,8 +31,8 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #138808;
-    box-shadow: 0 0 8px #138808;
+    background: #1B2A6B;
+    box-shadow: 0 0 8px #1B2A6B;
 }
 
 /* ==========================================================================
@@ -70,8 +70,8 @@
     align-items: center;
     gap: 8px;
     padding: 6px 16px;
-    background: rgba(255, 153, 51, 0.1);
-    border: 1px solid rgba(255, 153, 51, 0.3);
+    background: rgba(13, 13, 13, 0.1);
+    border: 1px solid rgba(13, 13, 13, 0.3);
     border-radius: 9999px;
     font-size: 11px;
     font-weight: 800;
@@ -98,7 +98,7 @@
 }
 
 .heroMottoLine2 {
-    color: #FF9933;
+    color: #0D0D0D;
     white-space: nowrap;
 }
 
@@ -142,8 +142,8 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #FF9933;
-    box-shadow: 0 0 10px #FF9933;
+    background: #0D0D0D;
+    box-shadow: 0 0 10px #0D0D0D;
 }
 
 /* Hero Right Column: Showcase Card */
@@ -244,7 +244,7 @@
 .impactLabel {
     font-size: 13px;
     font-weight: 800;
-    color: #FF9933;
+    color: #0D0D0D;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin-bottom: 2px;
@@ -276,7 +276,7 @@
     font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #FF9933;
+    color: #0D0D0D;
     display: block;
     margin-bottom: 10px;
 }
@@ -328,7 +328,7 @@
 .whyCard:hover {
     transform: translateY(-4px);
     box-shadow: 0 18px 40px rgba(0, 0, 0, 0.06);
-    border-color: rgba(255, 153, 51, 0.3);
+    border-color: rgba(13, 13, 13, 0.3);
 }
 
 .whyIndex {
@@ -350,7 +350,7 @@
 .whySubtitle {
     font-size: 0.85rem;
     font-weight: 800;
-    color: #FF9933;
+    color: #0D0D0D;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     margin: 0 0 12px 0;
@@ -393,7 +393,7 @@
 .threadFill {
     width: 100%;
     height: 100%;
-    background: linear-gradient(to bottom, #FF9933 0%, #2563eb 50%, #138808 100%);
+    background: linear-gradient(to bottom, #0D0D0D 0%, #2563eb 50%, #1B2A6B 100%);
     transform-origin: top;
     border-radius: 2px;
 }
@@ -415,14 +415,14 @@
     height: 48px;
     border-radius: 50%;
     background: #ffffff;
-    border: 3px solid #FF9933;
+    border: 3px solid #0D0D0D;
     display: flex;
     align-items: center;
     justify-content: center;
     font-size: 15px;
     font-weight: 900;
     color: #0f172a;
-    box-shadow: 0 4px 14px rgba(255, 153, 51, 0.25);
+    box-shadow: 0 4px 14px rgba(13, 13, 13, 0.25);
     flex-shrink: 0;
     z-index: 2;
 }
@@ -434,8 +434,8 @@
 
 .journeyRow:nth-child(5) .journeyStepBadge,
 .journeyRow:nth-child(6) .journeyStepBadge {
-    border-color: #138808;
-    box-shadow: 0 4px 14px rgba(19, 136, 8, 0.25);
+    border-color: #1B2A6B;
+    box-shadow: 0 4px 14px rgba(27, 42, 107, 0.25);
 }
 
 .journeyContent {
@@ -451,7 +451,7 @@
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.12em;
-    color: #FF9933;
+    color: #0D0D0D;
     text-transform: uppercase;
     margin-bottom: 4px;
 }
@@ -556,7 +556,7 @@
     font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.12em;
-    color: #FF9933;
+    color: #0D0D0D;
     text-transform: uppercase;
     display: block;
     margin-bottom: 8px;
@@ -622,7 +622,7 @@
 .flagshipYear {
     display: inline-block;
     padding: 4px 14px;
-    background: #FF9933;
+    background: #0D0D0D;
     color: #ffffff;
     font-size: 11px;
     font-weight: 800;
@@ -659,8 +659,8 @@
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.12em;
-    color: #138808;
-    background: rgba(19, 136, 8, 0.08);
+    color: #1B2A6B;
+    background: rgba(27, 42, 107, 0.08);
     padding: 4px 10px;
     border-radius: 9999px;
     align-self: flex-start;
@@ -719,11 +719,11 @@
 
 .finalCalloutCard {
     background: linear-gradient(135deg, #ffffff 0%, #fef3c7 100%);
-    border: 2px solid #FF9933;
+    border: 2px solid #0D0D0D;
     border-radius: 28px;
     padding: 48px;
     text-align: center;
-    box-shadow: 0 20px 60px rgba(255, 153, 51, 0.15);
+    box-shadow: 0 20px 60px rgba(13, 13, 13, 0.15);
     max-width: 800px;
     margin: 0 auto;
 }
@@ -733,7 +733,7 @@
     font-size: 13px;
     font-weight: 900;
     letter-spacing: 0.16em;
-    color: #FF9933;
+    color: #0D0D0D;
     text-transform: uppercase;
     margin-bottom: 10px;
 }
@@ -813,9 +813,9 @@
 }
 
 .alertSuccess {
-    background: rgba(19, 136, 8, 0.1);
-    border: 1px solid rgba(19, 136, 8, 0.3);
-    color: #138808;
+    background: rgba(27, 42, 107, 0.1);
+    border: 1px solid rgba(27, 42, 107, 0.3);
+    color: #1B2A6B;
 }
 
 .alertError {
@@ -871,9 +871,9 @@
 .selectInput:focus,
 .textareaInput:focus {
     outline: none;
-    border-color: #FF9933;
+    border-color: #0D0D0D;
     background: #ffffff;
-    box-shadow: 0 0 0 3px rgba(255, 153, 51, 0.15);
+    box-shadow: 0 0 0 3px rgba(13, 13, 13, 0.15);
 }
 
 .interestSection {
@@ -910,8 +910,8 @@
 }
 
 .chipBtnActive {
-    background: rgba(255, 153, 51, 0.15);
-    border-color: #FF9933;
+    background: rgba(13, 13, 13, 0.15);
+    border-color: #0D0D0D;
     color: #b45309;
 }
 

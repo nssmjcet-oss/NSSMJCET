@@ -57,6 +57,8 @@ export default function Navbar() {
     const { user, role, logout } = useAuth();
     const session = user ? { ...user, role } : null;
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const toggleRef = useRef(null);
+    const overlayRef = useRef(null);
     const [scrolled, setScrolled] = useState(false);
     const { language } = useLanguage();
     const pathname = usePathname();
@@ -68,6 +70,7 @@ export default function Navbar() {
     // Reset optimistic pending state when pathname changes
     useEffect(() => {
         setPendingPath(null);
+        setIsMenuOpen(false);
     }, [pathname]);
 
     const activePath = pendingPath || pathname;
@@ -109,20 +112,33 @@ export default function Navbar() {
     }, []);
 
     useEffect(() => {
-        if (isMenuOpen) {
-            document.body.style.overflow = 'hidden';
-        } else {
-            document.body.style.overflow = '';
+        if (!isMenuOpen) return;
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        const panel = overlayRef.current;
+        const toggle = toggleRef.current;
+        panel?.querySelector('button')?.focus();
+        function key(event) {
+            if (event.key === 'Escape') { setIsMenuOpen(false); return; }
+            if (event.key !== 'Tab' || !panel) return;
+            const items = [...panel.querySelectorAll('button:not(:disabled),a[href]')].filter(el => el.getClientRects().length);
+            const first = items[0], last = items[items.length - 1];
+            if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+            if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
         }
+        const wide = matchMedia('(min-width: 1025px)');
+        const onResize = () => { if (wide.matches) setIsMenuOpen(false); };
+        document.addEventListener('keydown', key);
+        wide.addEventListener('change', onResize);
         return () => {
-            document.body.style.overflow = '';
+            document.removeEventListener('keydown', key);
+            wide.removeEventListener('change', onResize);
+            document.body.style.overflow = previous;
+            if (panel?.contains(document.activeElement)) toggle?.focus({ preventScroll: true });
         };
     }, [isMenuOpen]);
 
-    const closeMenu = () => {
-        document.body.style.overflow = '';
-        setIsMenuOpen(false);
-    };
+    const closeMenu = () => setIsMenuOpen(false);
 
     const toggleMenu = () => {
         if (isMenuOpen) {
@@ -273,8 +289,8 @@ export default function Navbar() {
             </motion.nav>
 
             {/* Hamburger Wrapper */}
-            <div className={styles.hamburgerWrapper} onClick={toggleMenu}>
-                <button className={styles.menuToggle} aria-label="Toggle menu">
+            <div className={styles.hamburgerWrapper}>
+                <button ref={toggleRef} onClick={toggleMenu} className={styles.menuToggle} aria-expanded={isMenuOpen} aria-controls="mobile-menu" aria-label="Toggle menu">
                     <span className={styles.hamburger}></span>
                     <span className={styles.hamburger}></span>
                     <span className={styles.hamburger}></span>
@@ -284,6 +300,7 @@ export default function Navbar() {
             <AnimatePresence>
                 {isMenuOpen && (
                     <motion.div 
+                        ref={overlayRef} id="mobile-menu" role="dialog" aria-label="Navigation" aria-modal="true"
                         className={styles.mobileOverlay} 
                         initial={{ opacity: 0 }} 
                         animate={{ opacity: 1 }} 

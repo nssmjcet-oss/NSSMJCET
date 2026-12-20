@@ -3,7 +3,6 @@
 import MUNLetterAnimation from './MUNLetterAnimation';
 import YouthParliamentAnimation from './YouthParliamentAnimation';
 import { motion } from 'framer-motion';
-import { Sparkles } from 'lucide-react';
 
 export default function InitiativeHero({ initiative, language = 'en' }) {
     if (!initiative) return null;
@@ -74,7 +73,6 @@ export default function InitiativeHero({ initiative, language = 'en' }) {
                     textTransform: 'uppercase',
                     marginBottom: '20px'
                 }}>
-                    <Sparkles size={14} />
                     <span>{tag}</span>
                 </div>
             )}

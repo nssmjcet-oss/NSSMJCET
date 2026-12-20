@@ -1,18 +1,21 @@
 'use client';
 
+import { useRef, useState } from 'react';
 import DriftingGallery from '@/components/DriftingGallery';
+import StartParticleIntro from '@/components/StartParticleIntro';
+import { LOCAL_EVENT_PHOTOS } from '@/data/localEventPhotos';
+import styles from '@/components/StartParticleIntro.module.css';
 
-/**
- * Public Full-Screen Gallery Page (/gallery)
- * Navbar, hero header, and footer are hidden on this route (controlled by PublicShell).
- * Full 100dvh viewport, floating menu button, logo, and editable settings from Admin.
- * Note: initialMoments intentionally omitted — gallery fetches all photos (including older
- * ones) from the API on mount so phones and laptops always see the full, up-to-date set.
- */
+const bundledPhotos = LOCAL_EVENT_PHOTOS.map(src => ({ id: src, src }));
+
 export default function GalleryPage() {
+    const sceneRef = useRef(null);
+    const [entered, setEntered] = useState(false);
     return (
-        <div style={{ width: '100vw', height: '100dvh', overflow: 'hidden', margin: 0, padding: 0 }}>
-            <DriftingGallery />
+        <div ref={sceneRef} className={styles.scene}>
+            <DriftingGallery initialMoments={bundledPhotos} interactive={entered}>
+                <StartParticleIntro sceneRef={sceneRef} onCompleteChange={setEntered} />
+            </DriftingGallery>
         </div>
     );
 }

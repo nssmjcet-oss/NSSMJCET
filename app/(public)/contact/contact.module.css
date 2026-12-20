@@ -19,7 +19,7 @@
     font-size: clamp(2.4rem, 5vw, 3.8rem);
     font-weight: 700;
     margin-bottom: 0.5rem;
-    color: var(--color-navy-primary, #17233D);
+    color: var(--color-navy-primary, #0D0D0D);
     letter-spacing: -0.02em;
 }
 
@@ -46,15 +46,15 @@
     border: 1px solid #DCD3C2;
     border-radius: 20px;
     padding: clamp(28px, 4vw, 42px);
-    box-shadow: 0 10px 30px rgba(23, 35, 61, 0.06);
-    color: #17233D;
+    box-shadow: 0 10px 30px rgba(13, 13, 13, 0.06);
+    color: #0D0D0D;
     display: flex;
     flex-direction: column;
 }
 
 .contactInfo h2,
 .contactForm h2 {
-    color: #17233D;
+    color: #0D0D0D;
     margin-bottom: 6px;
     font-size: clamp(1.6rem, 2.5vw, 2rem);
     font-weight: 700;
@@ -86,9 +86,9 @@
     flex-shrink: 0;
     width: 44px;
     height: 44px;
-    background: #F7F3E9;
+    background: #F4F3EF;
     border: 1px solid #DCD3C2;
-    color: #17233D;
+    color: #0D0D0D;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -97,8 +97,8 @@
 }
 
 .infoItem:hover .infoIcon {
-    background: #17233D;
-    border-color: #17233D;
+    background: #0D0D0D;
+    border-color: #0D0D0D;
     color: #FFFFFF;
     transform: scale(1.05);
 }
@@ -118,7 +118,7 @@
 }
 
 .infoValue {
-    color: #17233D;
+    color: #0D0D0D;
     font-size: 0.95rem;
     font-weight: 600;
     text-decoration: none;
@@ -128,7 +128,7 @@
 }
 
 .infoValue:hover {
-    color: #C69A43;
+    color: #0D0D0D;
 }
 
 .phoneGroup {
@@ -145,7 +145,7 @@
 
 .social {
     padding-top: 24px;
-    border-top: 1px solid #EFE4D0;
+    border-top: 1px solid #ECEAE3;
     margin-top: 24px;
 }
 
@@ -164,22 +164,22 @@
     width: 40px;
     height: 40px;
     border-radius: 50%;
-    background: #F7F3E9;
+    background: #F4F3EF;
     border: 1px solid #DCD3C2;
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #17233D;
+    color: #0D0D0D;
     transition: all 0.2s ease;
     text-decoration: none;
 }
 
 .socialIcon:hover {
-    background: #17233D;
+    background: #0D0D0D;
     color: #FFFFFF;
-    border-color: #17233D;
+    border-color: #0D0D0D;
     transform: translateY(-2px);
-    box-shadow: 0 4px 14px rgba(23, 35, 61, 0.2);
+    box-shadow: 0 4px 14px rgba(13, 13, 13, 0.2);
 }
 
 /* Form Styling */
@@ -199,15 +199,15 @@
 .fieldLabel {
     font-size: 0.85rem;
     font-weight: 600;
-    color: #17233D;
+    color: #0D0D0D;
     margin-bottom: 6px;
 }
 
 .fieldInput {
-    background: #FFFCF5;
+    background: #FAF9F6;
     border: 1px solid #DCD3C2;
     border-radius: 10px;
-    color: #17233D;
+    color: #0D0D0D;
     padding: 13px 16px;
     font-size: 0.95rem;
     width: 100%;
@@ -222,9 +222,9 @@
 }
 
 .fieldInput:focus {
-    border-color: #17233D;
+    border-color: #0D0D0D;
     background: #FFFFFF;
-    box-shadow: 0 0 0 3px rgba(23, 35, 61, 0.08);
+    box-shadow: 0 0 0 3px rgba(13, 13, 13, 0.08);
 }
 
 .fieldTextarea {
@@ -234,7 +234,7 @@
 }
 
 .submitBtn {
-    background: #17233D;
+    background: #0D0D0D;
     color: #FFFFFF;
     border-radius: 9999px;
     padding: 13px 32px;
@@ -253,7 +253,7 @@
 .submitBtn:hover:not(:disabled) {
     background: #0f172a;
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(23, 35, 61, 0.2);
+    box-shadow: 0 8px 24px rgba(13, 13, 13, 0.2);
 }
 
 .submitBtn:disabled {

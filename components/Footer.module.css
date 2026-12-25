@@ -3,7 +3,8 @@
     color: #17233D;
     padding: var(--space-8) 0 var(--space-4);
     position: relative;
-    overflow: hidden;
+    overflow-x: clip;
+    overflow-y: visible;
     border-top: 1px solid #DCD3C2;
 }
 
@@ -278,6 +279,314 @@
         flex-direction: column;
         gap: var(--space-4);
         text-align: center;
+    }
+}
+
+/* ── Compact Studio Footer Developer Credits (Balanced Equal Framed DPs) ── */
+.creditsBlock {
+    margin-top: 8px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(220, 211, 194, 0.85);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.creditsHeading {
+    font-family: var(--font-sans, 'Figtree', sans-serif);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #7A7E78;
+}
+
+.creditsAvatars {
+    position: relative;
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.creditsDivider {
+    width: 1px;
+    height: 46px;
+    margin: 9px 2px 0;
+    background: #DCD3C2;
+    flex-shrink: 0;
+}
+
+.creditItem {
+    position: static;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 2;
+    transition: opacity 0.2s ease;
+}
+
+/* Gentle spotlight: soften siblings while inspecting one profile */
+.creditsBlockHovering .creditItem:not(:hover):not(:focus-within):not(.creditItemOpen) {
+    opacity: 0.55;
+}
+
+.creditItem:hover,
+.creditItem:focus-within,
+.creditItemOpen {
+    z-index: 40;
+    opacity: 1 !important;
+}
+
+.creditAvatarTrigger {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+.creditAvatarTrigger:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 4px;
+    border-radius: 16px;
+}
+
+.creditAvatarBtn {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    background: #F3ECE0;
+    border: 1.5px solid #D1C6B3;
+    box-shadow: 0 0 0 2px #FFFCF5, 0 5px 14px -8px rgba(23, 35, 61, 0.22);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.24s cubic-bezier(0.16, 1, 0.3, 1),
+                border-color 0.2s ease;
+}
+
+.creditRolePillLead {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #17233D;
+    color: #FFFCF5;
+    font-family: var(--font-sans, 'Figtree', sans-serif);
+    font-size: 0.56rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.creditRoleText {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 0;
+    color: #82857F;
+    font-family: var(--font-sans, 'Figtree', sans-serif);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.creditAvatarLead {
+    border: 2px solid #17233D;
+    box-shadow: 0 0 0 2px #FFFCF5, 0 0 0 3.5px #C69A43, 0 8px 18px -10px rgba(23, 35, 61, 0.28);
+}
+
+.creditItem:hover .creditAvatarBtn,
+.creditItem:focus-within .creditAvatarBtn,
+.creditItemOpen .creditAvatarBtn {
+    transform: translateY(-3px) scale(1.04);
+    border-color: #17233D;
+    box-shadow: 0 0 0 2px #FFFCF5, 0 10px 20px -10px rgba(23, 35, 61, 0.32);
+}
+
+.creditItem:hover .creditAvatarLead,
+.creditItem:focus-within .creditAvatarLead,
+.creditItemOpen .creditAvatarLead {
+    box-shadow: 0 0 0 2px #FFFCF5, 0 0 0 3.5px #C69A43, 0 12px 22px -10px rgba(23, 35, 61, 0.34);
+}
+
+.creditAvatarBtn:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 3px;
+}
+
+.creditAvatarImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+    display: block;
+    user-select: none;
+}
+
+.creditAvatarInitials {
+    font-family: var(--font-display, 'Bricolage Grotesque', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    color: #17233D;
+}
+
+/* Light, airy floating card rising smoothly upwards — left-aligned to row so it never clips */
+.creditPopover {
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    transform: translateY(8px);
+    padding-bottom: 12px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+                visibility 0.2s ease;
+    z-index: 60;
+}
+
+.creditItem:hover .creditPopover,
+.creditItem:focus-within .creditPopover,
+.creditItemOpen .creditPopover {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.creditPopoverCard {
+    position: relative;
+    min-width: 256px;
+    max-width: 304px;
+    width: max-content;
+    padding: 11px 13px;
+    background: #FFFFFF;
+    color: #17233D;
+    border: 1px solid #DCD3C2;
+    border-radius: 13px;
+    box-shadow: 0 16px 36px -14px rgba(23, 35, 61, 0.22), 0 4px 10px -4px rgba(23, 35, 61, 0.08);
+    text-align: left;
+}
+
+.creditPopoverCard::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: var(--caret-left, 32px);
+    width: 10px;
+    height: 10px;
+    background: #FFFFFF;
+    border-right: 1px solid #DCD3C2;
+    border-bottom: 1px solid #DCD3C2;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.creditPopoverTop {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.creditPopoverIdentity {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.creditPopoverName {
+    font-family: var(--font-display, 'Bricolage Grotesque', sans-serif);
+    font-size: 0.88rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #17233D;
+    white-space: nowrap;
+}
+
+.creditPopoverRoleLead {
+    margin-top: 2px;
+    font-family: var(--font-sans, 'Figtree', sans-serif);
+    font-size: 0.63rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #9A7220;
+}
+
+.creditPopoverRole {
+    margin-top: 2px;
+    font-family: var(--font-sans, 'Figtree', sans-serif);
+    font-size: 0.63rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #6B7280;
+}
+
+.creditPopoverLinks {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.creditSocialBtn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: #F7F3E9;
+    border: 1px solid #DCD3C2;
+    color: #17233D !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.creditSocialBtn:hover {
+    background: #17233D;
+    border-color: #17233D;
+    color: #FFFFFF !important;
+    transform: translateY(-1px);
+}
+
+.creditPopoverNote {
+    margin: 7px 0 0;
+    padding-top: 6px;
+    border-top: 1px solid #EFEAE0;
+    font-family: var(--font-sans, 'Figtree', sans-serif);
+    font-size: 0.72rem;
+    line-height: 1.38;
+    color: #4A5568;
+}
+
+@media (max-width: 640px) {
+    .creditPopoverCard {
+        min-width: 0;
+        width: min(296px, calc(100vw - 44px));
+    }
+
+    .creditPopoverName {
+        white-space: normal;
     }
 }
 

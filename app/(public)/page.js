@@ -11,7 +11,6 @@ import FlagshipSection from '@/components/FlagshipSection';
 import EventSlider from '@/components/EventSlider';
 import EventsPortalBanner from '@/components/EventsPortalBanner';
 import EventModal from '@/components/EventModal';
-import DevelopersSection from '@/components/DevelopersSection';
 import HRSEHomeHero from '@/components/HRSEHomeHero';
 import { Sparkles, ArrowRight, Camera } from 'lucide-react';
 import { fetchWithCache } from '@/utils/client-cache';
@@ -325,9 +324,6 @@ export default function Home() {
                     </motion.div>
                 </div>
             </section>
-
-            {/* 7. Meet The Developers */}
-            <DevelopersSection />
 
             {/* Event Details Modal */}
             {selectedEvent && (

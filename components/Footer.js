@@ -1,10 +1,11 @@
 'use client';
 
-import Link from 'next/link';
+import { Fragment, useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import { Github, Linkedin, MapPin, Mail, Phone } from 'lucide-react';
 import { useLanguage } from '@/contexts/LanguageContext';
+import { fetchWithCache } from '@/utils/client-cache';
 import styles from './Footer.module.css';
-import { MapPin, Mail, Phone } from 'lucide-react';
 
 const translations = {
     en: {
@@ -22,6 +23,13 @@ const translations = {
         phone: '+91 99637 43377',
         copyright: '© 2026 NSS MJCET. All rights reserved.',
         motto: 'Not Me But You',
+        creditsHeading: 'Website Credits',
+        leadTag: 'Lead Dev',
+        conceptTag: 'Concept',
+        leadBadge: 'Lead Designer & Developer',
+        leadNote: 'Designed & built the entire website.',
+        contributorBadge: 'Early Concept & Ideation',
+        contributorNote: 'Early concepts & ideation.',
     },
     te: {
         about: 'NSS గురించి',
@@ -38,6 +46,13 @@ const translations = {
         phone: '+91 99637 43377',
         copyright: '© 2026 NSS MJCET. అన్ని హక్కులు రక్షించబడ్డాయి.',
         motto: 'నేను కాదు మీరు',
+        creditsHeading: 'వెబ్‌సైట్ క్రెడిట్స్',
+        leadTag: 'లీడ్ డెవ్',
+        conceptTag: 'భావన',
+        leadBadge: 'లీడ్ డిజైనర్ & డెవలపర్',
+        leadNote: 'మొత్తం వెబ్‌సైట్‌ను రూపొందించి అభివృద్ధి చేశారు.',
+        contributorBadge: 'ప్రారంభ భావన & ఆలోచన',
+        contributorNote: 'ప్రారంభ ఆలోచనలు మరియు భావన.',
     },
     hi: {
         about: 'एनएसएस के बारे में',
@@ -49,13 +64,221 @@ const translations = {
         events: 'कार्यक्रम',
         volunteer: 'स्वयंसेवक बनें',
         address: 'मुफ़क्खम जा कॉलेज ऑफ़ इंजीनियरिंग एंड टेक्नोलॉजी',
-        addressLine2: 'रोड नंबर 3, बंजारा हिल्स, हैदराबाद - 500034',
+        addressLine2: 'रोड नंबर 3, बंजारा हిల్स, हैदराबाद - 500034',
         email: 'nssmjcet@mjcollege.ac.in',
         phone: '+91 99637 43377',
         copyright: '© 2026 एनएसएस एमजेसीईटी। सर्वाधिकार सुरक्षित।',
         motto: 'मैं नहीं बल्कि आप',
+        creditsHeading: 'वेबसाइट क्रेडिट्स',
+        leadTag: 'लीड डेव',
+        conceptTag: 'अवधारणा',
+        leadBadge: 'लीड डिज़ाइनर एवं डेवलपर',
+        leadNote: 'पूरी वेबसाइट को डिज़ाइन और विकसित किया।',
+        contributorBadge: 'प्रारंभिक अवधारणा एवं आइडिएशन',
+        contributorNote: 'प्रारंभिक विचार और अवधारणा।',
     },
 };
+
+function isLeadDeveloper(dev) {
+    return /adnan/i.test(dev?.name || '');
+}
+
+function getInitials(name = '') {
+    return name
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((part) => part[0])
+        .join('')
+        .toUpperCase()
+        .slice(0, 2) || '?';
+}
+
+function safeExternalUrl(raw) {
+    if (!raw || typeof raw !== 'string') return null;
+    const trimmed = raw.trim();
+    if (!trimmed) return null;
+    try {
+        const parsed = new URL(/^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`);
+        return parsed.protocol === 'https:' || parsed.protocol === 'http:' ? parsed.href : null;
+    } catch {
+        return null;
+    }
+}
+
+function CreditAvatar({ dev, lead, caretLeft, isOpen, onOpen, onClose, onToggle, failed, onImgError, t }) {
+    const githubUrl = safeExternalUrl(dev.github_url || dev.github);
+    const linkedinUrl = safeExternalUrl(dev.linkedin_url || dev.linkedin);
+    const showPhoto = Boolean(dev.image) && !failed;
+
+    return (
+        <div
+            role="listitem"
+            className={`${styles.creditItem} ${isOpen ? styles.creditItemOpen : ''}`}
+            onMouseEnter={onOpen}
+            onMouseLeave={onClose}
+            onFocus={onOpen}
+            onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) onClose();
+            }}
+        >
+            {/* Compact Light Editorial Upward Card */}
+            <div
+                className={styles.creditPopover}
+                style={{ '--caret-left': caretLeft }}
+                role="tooltip"
+                aria-hidden={!isOpen}
+            >
+                <div className={styles.creditPopoverCard}>
+                    <div className={styles.creditPopoverTop}>
+                        <div className={styles.creditPopoverIdentity}>
+                            <span className={styles.creditPopoverName}>{dev.name || 'NSS Developer'}</span>
+                            <span className={lead ? styles.creditPopoverRoleLead : styles.creditPopoverRole}>
+                                {lead ? t.leadBadge : t.contributorBadge}
+                            </span>
+                        </div>
+                        {(githubUrl || linkedinUrl) && (
+                            <div className={styles.creditPopoverLinks}>
+                                {githubUrl && (
+                                    <a
+                                        href={githubUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={styles.creditSocialBtn}
+                                        aria-label={`${dev.name} on GitHub`}
+                                        title="GitHub"
+                                    >
+                                        <Github size={14} strokeWidth={2} aria-hidden="true" />
+                                    </a>
+                                )}
+                                {linkedinUrl && (
+                                    <a
+                                        href={linkedinUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={styles.creditSocialBtn}
+                                        aria-label={`${dev.name} on LinkedIn`}
+                                        title="LinkedIn"
+                                    >
+                                        <Linkedin size={14} strokeWidth={2} aria-hidden="true" />
+                                    </a>
+                                )}
+                            </div>
+                        )}
+                    </div>
+                    <p className={styles.creditPopoverNote}>
+                        {lead ? t.leadNote : t.contributorNote}
+                    </p>
+                </div>
+            </div>
+
+            <button
+                type="button"
+                className={styles.creditAvatarTrigger}
+                onClick={onToggle}
+                aria-label={`${dev.name} — ${lead ? t.leadBadge : t.contributorBadge}`}
+                aria-expanded={isOpen}
+            >
+                <span className={`${styles.creditAvatarBtn} ${lead ? styles.creditAvatarLead : ''}`}>
+                    {showPhoto ? (
+                        <img
+                            src={dev.image}
+                            alt={dev.name || 'Developer'}
+                            className={styles.creditAvatarImg}
+                            loading="lazy"
+                            decoding="async"
+                            onError={onImgError}
+                        />
+                    ) : (
+                        <span className={styles.creditAvatarInitials}>{getInitials(dev.name)}</span>
+                    )}
+                </span>
+                <span className={lead ? styles.creditRolePillLead : styles.creditRoleText}>
+                    {lead ? t.leadTag : t.conceptTag}
+                </span>
+            </button>
+        </div>
+    );
+}
+
+function FooterDeveloperCredits({ t }) {
+    const [developers, setDevelopers] = useState([]);
+    const [activeId, setActiveId] = useState(null);
+    const [failedIds, setFailedIds] = useState({});
+    const groupRef = useRef(null);
+
+    useEffect(() => {
+        let mounted = true;
+        fetchWithCache('/api/developers', { ttlMs: 60 * 60 * 1000 })
+            .then((data) => {
+                if (!mounted || !Array.isArray(data?.developers)) return;
+                const sorted = [...data.developers].sort((a, b) => {
+                    const aLead = isLeadDeveloper(a) ? 0 : 1;
+                    const bLead = isLeadDeveloper(b) ? 0 : 1;
+                    return aLead - bLead;
+                });
+                setDevelopers(sorted);
+            })
+            .catch(() => {});
+        return () => {
+            mounted = false;
+        };
+    }, []);
+
+    useEffect(() => {
+        if (!activeId) return;
+        const onDocClick = (e) => {
+            if (groupRef.current && !groupRef.current.contains(e.target)) {
+                setActiveId(null);
+            }
+        };
+        const onKey = (e) => {
+            if (e.key === 'Escape') setActiveId(null);
+        };
+        document.addEventListener('pointerdown', onDocClick);
+        document.addEventListener('keydown', onKey);
+        return () => {
+            document.removeEventListener('pointerdown', onDocClick);
+            document.removeEventListener('keydown', onKey);
+        };
+    }, [activeId]);
+
+    if (!developers.length) return null;
+
+    return (
+        <div
+            className={`${styles.creditsBlock} ${activeId ? styles.creditsBlockHovering : ''}`}
+            ref={groupRef}
+        >
+            <span className={styles.creditsHeading}>{t.creditsHeading}</span>
+            <div className={styles.creditsAvatars} role="list" aria-label={t.creditsHeading}>
+                {developers.map((dev, idx) => {
+                    const key = String(dev.id || dev._id || dev.name || idx);
+                    const lead = isLeadDeveloper(dev);
+                    const showDivider = idx === 1 && developers.length > 1;
+                    // idx 0 center = 32px; divider adds 29px gap (12 + 1 + 4 + 12); subsequent gap = 12px
+                    const caretLeft = idx === 0 ? '32px' : `${64 + 29 + (idx - 1) * 76 + 32}px`;
+                    return (
+                        <Fragment key={key}>
+                            {showDivider && <span className={styles.creditsDivider} aria-hidden="true" />}
+                            <CreditAvatar
+                                dev={dev}
+                                lead={lead}
+                                caretLeft={caretLeft}
+                                isOpen={activeId === key}
+                                onOpen={() => setActiveId(key)}
+                                onClose={() => setActiveId((prev) => (prev === key ? null : prev))}
+                                onToggle={() => setActiveId((prev) => (prev === key ? null : key))}
+                                failed={Boolean(failedIds[key])}
+                                onImgError={() => setFailedIds((prev) => ({ ...prev, [key]: true }))}
+                                t={t}
+                            />
+                        </Fragment>
+                    );
+                })}
+            </div>
+        </div>
+    );
+}
 
 export default function Footer() {
     const { language } = useLanguage();
@@ -83,6 +306,8 @@ export default function Footer() {
                                     : 'मुफक्खम जा कॉलेज ऑफ इंजीनियरिंग एंड टेक्नोलॉजी में राष्ट्रीय सेवा योजना, सामुदायिक सेवा और सामाजिक विकास के लिए समर्पित।'
                             }
                         </p>
+
+                        <FooterDeveloperCredits t={t} />
                     </div>
 
                     <div className={styles.footerSection}>
@@ -164,7 +389,7 @@ export default function Footer() {
 
                 <div className={styles.footerBottom}>
                     <p style={{ marginBottom: '0.5rem', opacity: 0.8, fontSize: '0.9rem' }}>
-                        NSS MJCET – National Service Scheme of Muffakham Jah College of Engineering & Technology, Hyderabad.
+                        NSS MJCET – National Service Scheme of Muffakham Jah College of Engineering &amp; Technology, Hyderabad.
                     </p>
                     <p>{t.copyright}</p>
                     <p className={styles.footerBottomMotto} aria-label={t.motto}>
